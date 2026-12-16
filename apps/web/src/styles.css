@@ -65,7 +65,8 @@
     margin-top: 2.2em;
     color: var(--color-fg);
     font-weight: 500;
-    font-size: 1.125rem;
+    font-size: 1.25rem;
+    letter-spacing: -0.02em;
     scroll-margin-top: 6rem;
   }
   & strong {
@@ -102,12 +103,12 @@
     color: var(--color-fg);
     background: var(--color-raised);
     padding: 0.1em 0.35em;
-    border-radius: 4px;
+    border-radius: 6px;
   }
   & .code {
     overflow: hidden;
     border: 1px solid var(--color-line);
-    border-radius: 10px;
+    border-radius: 14px;
     background: var(--color-raised);
   }
   & .code-head {
@@ -162,20 +163,21 @@
     width: 100%;
     border-collapse: collapse;
     font-size: 0.9375rem;
+    line-height: 1.5;
   }
   & th {
     text-align: left;
     font-weight: 400;
-    color: var(--color-mute);
+    color: var(--color-soft);
   }
   & th,
   & td {
-    padding: 0.6rem 1rem 0.6rem 0;
+    padding: 0.75rem 0.75rem 0.75rem 0;
     border-bottom: 1px solid var(--color-line);
     vertical-align: top;
   }
   & td + td {
-    white-space: nowrap;
+    min-width: 4.25rem;
   }
   & blockquote {
     border-left: 1px solid var(--color-dim);

@@ -3,10 +3,10 @@
 The website for [borer](https://github.com/borer-lol/borer): a landing page,
 the docs, the tool reference, and the brand.
 
-Every fact on the site comes from where it is true. The docs are borer's own
-README, cut into pages. The tool and resource reference is the server's own
-`tools/list` and `resources/templates/list`. The examples are real MCP answers.
-Nothing about borer is written twice.
+The Desktop, CLI and MCP guides live in `packages/data/content/start.md`.
+Borer's README supplies the general documentation. The tool and resource
+reference comes from the server's own `tools/list` and `resources/templates/list`.
+The examples are real MCP answers.
 
 ## Contributing
 
@@ -42,6 +42,12 @@ The production build, served the way Railway serves it:
 bun run build
 PORT=3000 bun run start
 ```
+
+## Update the guides
+
+Edit `packages/data/content/start.md` or the files in `packages/data/content/plugins/`.
+Run `bun run --filter @borer/data plugins` to refresh both guides and commit the
+updated snapshots. These pages also feed site search and the Markdown mirrors.
 
 ## Update the facts
 

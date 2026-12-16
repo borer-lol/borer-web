@@ -2,7 +2,7 @@
 // runs them at build; on the deployed server, client navigation calls them. The
 // schemas and the synced JSON never reach the browser.
 
-import { type Bench, mcp, plugins, readme, sample } from '@borer/data';
+import { type Bench, mcp, plugins, readme, sample, samples, start } from '@borer/data';
 import { notFound } from '@tanstack/react-router';
 import { createServerFn } from '@tanstack/react-start';
 import { z } from 'zod';
@@ -36,6 +36,10 @@ export const getPlugin = createServerFn({ method: 'GET' })
 export const getSection = createServerFn({ method: 'GET' })
   .validator(z.object({ slug: z.string() }))
   .handler(({ data }) => {
+    const guide = start.sections.find((s) => s.slug === data.slug);
+    if (guide !== undefined) {
+      return { title: guide.title, html: guide.html, headings: guide.headings, prev: null, next: null };
+    }
     const i = readme.sections.findIndex((s) => s.slug === data.slug);
     const s = readme.sections[i];
     if (s === undefined) throw notFound();
@@ -105,7 +109,7 @@ export const getHome = createServerFn({ method: 'GET' }).handler(async () => {
   const ready = speed(bench, (r) => r.readyColdS);
   const whole = speed(bench, (r) => (r.allFps === null ? null : r.readyColdS + r.functions / r.allFps));
   return {
-    points: readme.points.map((p) => ({ title: p.title, text: p.text.replaceAll('`', '') })),
+    binary: samples.binary.replace(/^.*[\\/]/, ''),
     version: mcp.server.version,
     ready,
     whole,

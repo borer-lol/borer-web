@@ -57,9 +57,9 @@ export const Section = z.object({
 });
 export type Section = z.infer<typeof Section>;
 
-/** The plugin guide (content/plugins), one page per section; the first is the overview. */
-export const Plugins = z.object({ sections: z.array(Section).min(1) });
-export type Plugins = z.infer<typeof Plugins>;
+/** A site-authored guide with one page per section. */
+export const Guide = z.object({ sections: z.array(Section).min(1) });
+export type Guide = z.infer<typeof Guide>;
 
 /** A row of the README's comparison table: a measure, then one cell per column. */
 export const Benchmark = z.object({ measure: z.string(), values: z.array(z.string()) });

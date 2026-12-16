@@ -2,9 +2,10 @@
 // (llmstxt.org), the whole reference in one llms-full.txt, and the server's own
 // tools/list and resource templates as JSON. Built from the same synced facts
 // as the HTML pages, so the two never disagree.
-import { mcp, plugins, readme, samples } from './index.ts';
+import { mcp, plugins, readme, samples, start } from './index.ts';
 import type { Param, Tool } from './schema.ts';
 
+const sections = [...start.sections, ...readme.sections];
 const REPO = 'https://github.com/borer-lol/borer';
 
 /** The first sentence of a text, for a one-line summary. */
@@ -165,7 +166,7 @@ export interface SearchEntry {
 
 /** What site search looks through: every docs page, tool and resource. */
 export const searchIndex = (): SearchEntry[] => [
-  ...readme.sections.map((s) => ({
+  ...sections.map((s) => ({
     href: `/docs/${s.slug}`,
     title: s.title,
     kind: 'Docs' as const,
@@ -197,7 +198,7 @@ export function llmsFiles(): ReadonlyMap<string, string> {
   const name = mcp.server.name;
   const version = mcp.server.version;
 
-  for (const s of readme.sections) files.set(`/docs/${s.slug}.md`, `# ${s.title}\n\n${s.markdown}\n`);
+  for (const s of sections) files.set(`/docs/${s.slug}.md`, `# ${s.title}\n\n${s.markdown}\n`);
   for (const [i, s] of plugins.sections.entries())
     files.set(`${pluginHref(i, s.slug)}.md`, `# ${s.title}\n\n${s.markdown}\n`);
   for (const t of mcp.tools) files.set(`/docs/tools/${t.name}.md`, `${toolPage(t, 1)}\n`);
@@ -219,7 +220,7 @@ export function llmsFiles(): ReadonlyMap<string, string> {
       '',
       '## Docs',
       '',
-      ...readme.sections.map(
+      ...sections.map(
         (s) =>
           `- [${s.title}](/docs/${s.slug}.md): ${lede(
             s.markdown,
@@ -263,7 +264,7 @@ export function llmsFiles(): ReadonlyMap<string, string> {
       '',
       `> ${readme.lead}`,
       '',
-      ...readme.sections.flatMap((s) => [`## ${s.title}`, '', s.markdown, '']),
+      ...sections.flatMap((s) => [`## ${s.title}`, '', s.markdown, '']),
       sessionPage(2),
       '',
       ...plugins.sections.flatMap((s) => [`## ${s.title}`, '', s.markdown, '']),

@@ -6,13 +6,15 @@ import pluginsJson from '../generated/plugins.json' with { type: 'json' };
 import readmeJson from '../generated/readme.json' with { type: 'json' };
 import releasesJson from '../generated/releases.json' with { type: 'json' };
 import samplesJson from '../generated/samples.json' with { type: 'json' };
-import { Bench, Mcp, Plugins, Readme, Releases, Samples } from './schema.ts';
+import startJson from '../generated/start.json' with { type: 'json' };
+import { Bench, Guide, Mcp, Readme, Releases, Samples } from './schema.ts';
 
 export * from './schema.ts';
 
 export const bench: Bench = Bench.parse(benchJson);
 export const mcp: Mcp = Mcp.parse(mcpJson);
-export const plugins: Plugins = Plugins.parse(pluginsJson);
+export const plugins: Guide = Guide.parse(pluginsJson);
+export const start: Guide = Guide.parse(startJson);
 export const readme: Readme = Readme.parse(readmeJson);
 export const releases: Releases = Releases.parse(releasesJson);
 export const samples: Samples = Samples.parse(samplesJson);

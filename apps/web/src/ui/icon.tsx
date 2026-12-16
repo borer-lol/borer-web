@@ -1,13 +1,14 @@
 // Icons in one gray voice: lucide's line set for ideas, product marks for the
 // tools borer works with (simple-icons, and ui/marks.ts for the ones it lacks).
 // All draw in the current text color.
-import { Cpu, Grid2x2, type LucideIcon } from 'lucide-react';
+import { AppWindow, Cpu, Grid2x2, type LucideIcon, SquareTerminal } from 'lucide-react';
 import {
   type SimpleIcon,
   siApple,
   siClaude,
   siCursor,
   siLinux,
+  siModelcontextprotocol,
   siWindsurf,
   siZedindustries,
 } from 'simple-icons';
@@ -15,6 +16,9 @@ import { claudeCode, geminiCli, type Mark, openai, vscode, windows } from './mar
 
 /** A product's own mark, or a line icon for a format or an architecture. */
 const PRODUCTS: Readonly<Record<string, SimpleIcon | Mark | LucideIcon>> = {
+  desktop: AppWindow,
+  cli: SquareTerminal,
+  mcp: siModelcontextprotocol,
   'Claude Code': claudeCode,
   'Claude Desktop': siClaude,
   Cursor: siCursor,

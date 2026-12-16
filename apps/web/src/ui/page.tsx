@@ -18,17 +18,24 @@ export function DocPage({
   readonly children: ReactNode;
 }) {
   return (
-    <div className="grid xl:grid-cols-[1fr_220px]">
-      <article className="min-w-0 px-5 py-12 sm:px-10">
-        <h1 className="font-medium text-3xl tracking-tight">{title}</h1>
-        <div className="mt-8 max-w-3xl">{children}</div>
+    <div className={toc.length > 0 ? 'grid xl:grid-cols-[minmax(0,1fr)_208px]' : 'grid'}>
+      <article className="min-w-0 px-5 pt-8 pb-16 [overflow-wrap:anywhere] sm:px-10 sm:pt-12">
+        <h1 className="font-medium text-3xl tracking-tight sm:text-[38px] sm:leading-tight">{title}</h1>
+        <div className="mt-5 max-w-3xl">{children}</div>
       </article>
       {toc.length === 0 ? null : (
         <aside className="hidden xl:block">
-          <nav className="sticky top-14 px-5 py-12 text-sm">
-            <p className="mb-3 text-mute text-xs">On this page</p>
+          <nav
+            aria-label="On this page"
+            className="sticky top-14 max-h-[calc(100dvh-3.5rem)] overflow-y-auto py-12 pr-5 text-sm"
+          >
+            <p className="mb-3 font-medium text-[13px] text-fg">On this page</p>
             {toc.map((h) => (
-              <a key={h.id} href={`#${h.id}`} className="block py-1 text-soft hover:text-fg">
+              <a
+                key={h.id}
+                href={`#${h.id}`}
+                className="block border-line border-l py-1.5 pl-3 text-soft hover:border-fg hover:text-fg"
+              >
                 {h.text}
               </a>
             ))}
@@ -41,6 +48,7 @@ export function DocPage({
 
 /** The links to the pages before and after this one, under its text; `null` for none. */
 export function PrevNext({ prev, next }: { readonly prev: ReactNode; readonly next: ReactNode }) {
+  if (prev === null && next === null) return null;
   return (
     <div className="mt-16 flex justify-between gap-4 border-line border-t pt-6 text-sm">
       {prev ?? <span />}
@@ -52,7 +60,7 @@ export function PrevNext({ prev, next }: { readonly prev: ReactNode; readonly ne
 /** The class of a prev or next link. */
 export const NEAR = 'text-soft hover:text-fg';
 
-/** HTML rendered from Markdown at build time: borer's README, or the plugin guide. */
+/** HTML rendered from the README and site guides. */
 export function Html({ html }: { readonly html: string }) {
   const ref = useRef<HTMLDivElement>(null);
   useCopy(ref);

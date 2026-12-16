@@ -1,0 +1,71 @@
+{
+  "sections": [
+    {
+      "slug": "desktop",
+      "title": "Desktop",
+      "html": "<p>Use the desktop app to read a binary in a native workspace. Keep the function\nlist on the left and open several views of the same file in tabs.</p>\n<h3 id=\"get-the-app\">Get the app</h3>\n<p>Open the <a href=\"https://github.com/borer-lol/borer/releases/latest\">latest release</a>\nand choose the desktop download for your system.</p>\n<table>\n<thead>\n<tr>\n<th>System</th>\n<th>Desktop download</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Windows x64</td>\n<td><code>.msi</code> installer</td>\n</tr>\n<tr>\n<td>macOS, Apple silicon or Intel</td>\n<td><code>.dmg</code> for your processor</td>\n</tr>\n<tr>\n<td>Linux x64</td>\n<td><code>.tar.gz</code> archive</td>\n</tr>\n</tbody>\n</table>\n<p>The packages are unsigned. The release includes <code>SHA256SUMS</code> to check your\ndownload. See the <a href=\"https://github.com/borer-lol/borer/blob/main/packaging/borer-app/README.md\">installation notes</a>\nfor instructions specific to your system.</p>\n<h3 id=\"open-a-file\">Open a file</h3>\n<p>Drop a file onto the window or press <code>Ctrl+O</code>. Once the function list fills\nin, choose a function to read its decompiled code. The listing, graph and hex\nviews let you look at the same file from different angles.</p>\n<h3 id=\"find-an-action\">Find an action</h3>\n<p>Open the command palette with <code>Ctrl+Shift+P</code> or <code>Cmd+Shift+P</code> on macOS.\nSearch by action name to find the views and commands available in the workspace.</p>\n<p><a href=\"/docs/platforms\">Supported architectures and file formats</a></p>",
+      "markdown": "Use the desktop app to read a binary in a native workspace. Keep the function\nlist on the left and open several views of the same file in tabs.\n\n### Get the app\n\nOpen the [latest release](https://github.com/borer-lol/borer/releases/latest)\nand choose the desktop download for your system.\n\n| System                        | Desktop download          |\n| ----------------------------- | ------------------------- |\n| Windows x64                   | `.msi` installer          |\n| macOS, Apple silicon or Intel | `.dmg` for your processor |\n| Linux x64                     | `.tar.gz` archive         |\n\nThe packages are unsigned. The release includes `SHA256SUMS` to check your\ndownload. See the [installation notes](https://github.com/borer-lol/borer/blob/main/packaging/borer-app/README.md)\nfor instructions specific to your system.\n\n### Open a file\n\nDrop a file onto the window or press `Ctrl+O`. Once the function list fills\nin, choose a function to read its decompiled code. The listing, graph and hex\nviews let you look at the same file from different angles.\n\n### Find an action\n\nOpen the command palette with `Ctrl+Shift+P` or `Cmd+Shift+P` on macOS.\nSearch by action name to find the views and commands available in the workspace.\n\n[Supported architectures and file formats](/docs/platforms.md)",
+      "text": "Use the desktop app to read a binary in a native workspace. Keep the function\nlist on the left and open several views of the same file in tabs.\nGet the app\nOpen the latest release\nand choose the desktop download for your system.\nSystemDesktop downloadWindows x64.msi installermacOS, Apple silicon or Intel.dmg for your processorLinux x64.tar.gz archive\nThe packages are unsigned. The release includes SHA256SUMS to check your\ndownload. See the installation notes\nfor instructions specific to your system.\nOpen a file\nDrop a file onto the window or press Ctrl+O. Once the function list fills\nin, choose a function to read its decompiled code. The listing, graph and hex\nviews let you look at the same file from different angles.\nFind an action\nOpen the command palette with Ctrl+Shift+P or Cmd+Shift+P on macOS.\nSearch by action name to find the views and commands available in the workspace.\nSupported architectures and file formats",
+      "headings": [
+        {
+          "id": "get-the-app",
+          "text": "Get the app",
+          "depth": 3
+        },
+        {
+          "id": "open-a-file",
+          "text": "Open a file",
+          "depth": 3
+        },
+        {
+          "id": "find-an-action",
+          "text": "Find an action",
+          "depth": 3
+        }
+      ]
+    },
+    {
+      "slug": "cli",
+      "title": "CLI",
+      "html": "<p>Use the command line to run borer from a terminal or a script. The CLI and\nMCP server share one executable.</p>\n<h3 id=\"install-the-command\">Install the command</h3>\n<p>Follow the <a href=\"/docs/install\">install guide</a> to get the executable for your\nsystem. The one-line installer also registers borer with supported MCP clients.\nIf you only need the CLI, the guide lists package managers too.</p>\n<h3 id=\"check-the-installation\">Check the installation</h3>\n<p>In a terminal, ask borer to list its commands.</p>\n<div class=\"code\"><div class=\"code-head\"><span>bash</span><button type=\"button\" class=\"copy\" data-copy>Copy</button></div><pre class=\"shiki borer\" style=\"background-color:var(--code-background);color:var(--code-foreground)\" tabindex=\"0\" data-lang=\"bash\"><code><span class=\"line\"><span style=\"color:var(--code-token-function)\">borer</span><span style=\"color:var(--code-token-string)\"> help</span></span></code></pre></div>\n<p>If your shell cannot find <code>borer</code>, check that the install directory is on\nyour <code>PATH</code> and reopen the terminal.</p>\n<h3 id=\"choose-a-command\">Choose a command</h3>\n<p>The <a href=\"/docs/quick-start\">quick start</a> includes command-line examples and file\noptions. See <a href=\"/docs/platforms\">platforms</a> for the formats borer reads.</p>",
+      "markdown": "Use the command line to run borer from a terminal or a script. The CLI and\nMCP server share one executable.\n\n### Install the command\n\nFollow the [install guide](/docs/install.md) to get the executable for your\nsystem. The one-line installer also registers borer with supported MCP clients.\nIf you only need the CLI, the guide lists package managers too.\n\n### Check the installation\n\nIn a terminal, ask borer to list its commands.\n\n```bash\nborer help\n```\n\nIf your shell cannot find `borer`, check that the install directory is on\nyour `PATH` and reopen the terminal.\n\n### Choose a command\n\nThe [quick start](/docs/quick-start.md) includes command-line examples and file\noptions. See [platforms](/docs/platforms.md) for the formats borer reads.",
+      "text": "Use the command line to run borer from a terminal or a script. The CLI and\nMCP server share one executable.\nInstall the command\nFollow the install guide to get the executable for your\nsystem. The one-line installer also registers borer with supported MCP clients.\nIf you only need the CLI, the guide lists package managers too.\nCheck the installation\nIn a terminal, ask borer to list its commands.\nborer help\nIf your shell cannot find borer, check that the install directory is on\nyour PATH and reopen the terminal.\nChoose a command\nThe quick start includes command-line examples and file\noptions. See platforms for the formats borer reads.",
+      "headings": [
+        {
+          "id": "install-the-command",
+          "text": "Install the command",
+          "depth": 3
+        },
+        {
+          "id": "check-the-installation",
+          "text": "Check the installation",
+          "depth": 3
+        },
+        {
+          "id": "choose-a-command",
+          "text": "Choose a command",
+          "depth": 3
+        }
+      ]
+    },
+    {
+      "slug": "mcp",
+      "title": "MCP",
+      "html": "<p>Use the MCP server to connect borer to an AI client. Your client starts the\nsame executable as the CLI, without command-line arguments.</p>\n<h3 id=\"connect-a-client\">Connect a client</h3>\n<p>If you ran the <a href=\"/docs/install\">one-line installer</a>, restart the clients it\nlisted. The installer registers borer with the clients it recognizes.</p>\n<p>If you installed borer through a package manager, preview the entries borer\nwould add to your client settings.</p>\n<div class=\"code\"><div class=\"code-head\"><span>bash</span><button type=\"button\" class=\"copy\" data-copy>Copy</button></div><pre class=\"shiki borer\" style=\"background-color:var(--code-background);color:var(--code-foreground)\" tabindex=\"0\" data-lang=\"bash\"><code><span class=\"line\"><span style=\"color:var(--code-token-function)\">borer</span><span style=\"color:var(--code-token-string)\"> setup</span></span></code></pre></div>\n<p>Review the proposed changes before using <code>borer setup --apply</code>, then restart\nthe affected clients. The <a href=\"/docs/install\">install guide</a> also covers manual\nconfiguration and removal.</p>\n<h3 id=\"read-the-reference\">Read the reference</h3>\n<p>The <a href=\"/docs/tools\">tool reference</a> lists each tool's parameters and shows an\nexample request. <a href=\"/docs/resources\">Resources</a> lists the URI templates that\nclients can read.</p>",
+      "markdown": "Use the MCP server to connect borer to an AI client. Your client starts the\nsame executable as the CLI, without command-line arguments.\n\n### Connect a client\n\nIf you ran the [one-line installer](/docs/install.md), restart the clients it\nlisted. The installer registers borer with the clients it recognizes.\n\nIf you installed borer through a package manager, preview the entries borer\nwould add to your client settings.\n\n```bash\nborer setup\n```\n\nReview the proposed changes before using `borer setup --apply`, then restart\nthe affected clients. The [install guide](/docs/install.md) also covers manual\nconfiguration and removal.\n\n### Read the reference\n\nThe [tool reference](/docs/tools.md) lists each tool's parameters and shows an\nexample request. [Resources](/docs/resources.md) lists the URI templates that\nclients can read.",
+      "text": "Use the MCP server to connect borer to an AI client. Your client starts the\nsame executable as the CLI, without command-line arguments.\nConnect a client\nIf you ran the one-line installer, restart the clients it\nlisted. The installer registers borer with the clients it recognizes.\nIf you installed borer through a package manager, preview the entries borer\nwould add to your client settings.\nborer setup\nReview the proposed changes before using borer setup --apply, then restart\nthe affected clients. The install guide also covers manual\nconfiguration and removal.\nRead the reference\nThe tool reference lists each tool's parameters and shows an\nexample request. Resources lists the URI templates that\nclients can read.",
+      "headings": [
+        {
+          "id": "connect-a-client",
+          "text": "Connect a client",
+          "depth": 3
+        },
+        {
+          "id": "read-the-reference",
+          "text": "Read the reference",
+          "depth": 3
+        }
+      ]
+    }
+  ]
+}
