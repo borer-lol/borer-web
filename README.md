@@ -113,6 +113,6 @@ Start's handler.
 
 The [MIT license](LICENSE) covers the original website code. It excludes Borer's
 name, logos, artwork, and other branding in `packages/brand`. The underlying
-[Borer project](https://github.com/borer-lol/borer/blob/main/LICENSE) and material
+[Borer project](https://github.com/borer-lol/borer/blob/dev/README.md#license) and material
 reproduced from it retain their own license. Third-party materials retain their
 respective licenses.

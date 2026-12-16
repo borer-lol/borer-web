@@ -134,7 +134,7 @@ export function Shell({ children }: { readonly children: ReactNode }) {
         <footer className="grid gap-8 px-6 py-14 text-sm sm:grid-cols-[1fr_auto_auto_auto] sm:gap-x-14 sm:px-12">
           <div className="text-mute">
             <Lockup height={18} className="text-soft" />
-            <p className="mt-3">Open source under AGPL-3.0, or a commercial license. No JVM, no bridge.</p>
+            <p className="mt-3">Borer source is MIT licensed. Desktop builds ship under GPLv3.</p>
           </div>
           <FooterList
             title="Docs"
