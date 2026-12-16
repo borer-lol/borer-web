@@ -29,7 +29,7 @@ function useIn<T extends HTMLElement>() {
 /** A centered heading between grids. */
 export function Heading({ children, sub }: { readonly children: ReactNode; readonly sub?: ReactNode }) {
   return (
-    <div className="border-line border-t px-6 pt-24 pb-20 text-center sm:pt-32 sm:pb-24">
+    <div className="px-6 pt-20 pb-12 text-center sm:pt-24 sm:pb-16">
       <h2 className="mx-auto max-w-[18ch] font-medium text-[34px] leading-[1.1] tracking-[-0.02em] sm:text-[44px]">
         {children}
       </h2>
@@ -43,7 +43,7 @@ export function Heading({ children, sub }: { readonly children: ReactNode; reado
 /** A row of cells, two across on wide screens, ruled between and above. */
 export function Grid({ children }: { readonly children: ReactNode }) {
   return (
-    <div className="grid border-line border-t md:grid-cols-2 md:[&>*:nth-child(even)]:border-l [&>*:nth-child(n+2)]:border-t md:[&>*:nth-child(2)]:border-t-0 md:[&>*:nth-child(n+3)]:border-t [&>*]:border-line">
+    <div className="grid overflow-hidden rounded-[20px] border border-line md:grid-cols-2 md:[&>*:nth-child(even)]:border-l [&>*:nth-child(n+2)]:border-t md:[&>*:nth-child(2)]:border-t-0 md:[&>*:nth-child(n+3)]:border-t [&>*]:border-line">
       {children}
     </div>
   );

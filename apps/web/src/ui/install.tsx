@@ -86,38 +86,50 @@ export function InstallPicker({ plugin, id }: { readonly plugin: readonly string
   const way = ways.find((w) => w.key === key) ?? ways[0];
   if (way === undefined) return null;
   return (
-    <div className="w-full max-w-[560px] overflow-hidden rounded-lg border border-fg/12 bg-fg/[0.02]">
-      <div className="flex items-center border-fg/10 border-b px-1.5" role="tablist">
-        {ways.map((w) => (
-          <button
-            key={w.key}
-            type="button"
-            role="tab"
-            aria-selected={w.key === key}
-            onClick={() => {
-              setKey(w.key);
-              setCopied(false);
-            }}
-            className={`relative flex h-9 items-center gap-1.5 px-3 text-[13px] transition-colors ${w.key === key ? 'text-fg' : 'text-mute hover:text-soft'}`}
-          >
-            {w.parts.map((n, i) => (
-              <Fragment key={n}>
-                {i > 0 ? (
-                  <span aria-hidden="true" className="text-dim">
-                    ·
+    <div className="w-full max-w-[560px] rounded-2xl border border-fg/12 bg-fg/[0.02]">
+      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 border-fg/10 border-b px-1.5 py-1.5">
+        <p className="pl-2 text-[13px] text-soft">Install CLI &amp; MCP</p>
+        <fieldset className="flex items-center" aria-label="Installation method">
+          {ways.map((w) => (
+            <button
+              key={w.key}
+              type="button"
+              aria-pressed={w.key === key}
+              onClick={() => {
+                setKey(w.key);
+                setCopied(false);
+              }}
+              className={`flex min-h-8 cursor-pointer items-center gap-1 rounded-lg px-1.5 text-xs transition-colors min-[370px]:px-2 ${w.key === key ? 'bg-fg/[0.08] text-fg' : 'text-soft hover:text-fg'}`}
+            >
+              {w.parts.map((n, i) => (
+                <Fragment key={n}>
+                  {i > 0 ? <span aria-hidden>/</span> : null}
+                  <span className="flex items-center gap-1.5 whitespace-nowrap">
+                    <span
+                      className="hidden transition-colors lg:inline"
+                      style={w.key === key ? { color: HUE[n] } : undefined}
+                    >
+                      <ProductIcon name={n} size={13} />
+                    </span>
+                    {n}
                   </span>
-                ) : null}
-                <span className="flex items-center gap-1.5">
-                  <span className="transition-colors" style={w.key === key ? { color: HUE[n] } : undefined}>
-                    <ProductIcon name={n} size={13} />
-                  </span>
-                  {n}
-                </span>
-              </Fragment>
-            ))}
-            {w.key === key ? <span className="absolute inset-x-3 -bottom-px h-px bg-fg" /> : null}
-          </button>
-        ))}
+                </Fragment>
+              ))}
+            </button>
+          ))}
+        </fieldset>
+      </div>
+      <div className="flex items-center gap-1 py-2 pr-2 pl-4">
+        <pre className="min-w-0 flex-1 overflow-x-auto py-1 text-left font-mono text-[12.5px] leading-[1.75] [scrollbar-width:thin]">
+          {way.lines.map((l) => (
+            <span key={l} className="block whitespace-pre-wrap [overflow-wrap:anywhere]">
+              <span className="select-none text-soft">
+                {way.key === 'claude' ? '> ' : way.key === 'windows' ? 'PS> ' : '$ '}
+              </span>
+              {paint(l)}
+            </span>
+          ))}
+        </pre>
         <button
           type="button"
           id={id}
@@ -130,23 +142,12 @@ export function InstallPicker({ plugin, id }: { readonly plugin: readonly string
               () => undefined,
             );
           }}
-          aria-label="Copy the install command"
-          className="ml-auto inline-flex h-7 items-center gap-1.5 rounded-md px-2 font-mono text-[11.5px] text-mute transition-colors hover:bg-fg/[0.06] hover:text-fg"
+          aria-label={copied ? 'Copied' : 'Copy the install command'}
+          className="inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-soft transition-colors hover:bg-fg/[0.06] hover:text-fg"
         >
-          {copied ? <Check size={13} strokeWidth={2} /> : <Copy size={13} strokeWidth={1.8} />}
-          {copied ? 'copied' : 'copy'}
+          {copied ? <Check size={15} strokeWidth={2} /> : <Copy size={15} strokeWidth={1.8} />}
         </button>
       </div>
-      <pre className="overflow-x-auto px-4 py-3.5 text-left font-mono text-[12.5px] leading-[1.75] [scrollbar-width:none]">
-        {way.lines.map((l) => (
-          <span key={l} className="block whitespace-pre">
-            <span className="select-none text-mute">
-              {way.key === 'claude' ? '> ' : way.key === 'windows' ? 'PS> ' : '$ '}
-            </span>
-            {paint(l)}
-          </span>
-        ))}
-      </pre>
     </div>
   );
 }

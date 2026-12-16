@@ -83,17 +83,17 @@ export function Shell({ children }: { readonly children: ReactNode }) {
   return (
     <div className="relative min-h-dvh overflow-x-clip">
       <div className="relative mx-auto flex min-h-dvh max-w-[1280px] flex-col">
-        <header className="sticky top-0 z-20 flex h-14 items-center gap-8 bg-bg/90 px-6 backdrop-blur-md sm:px-12">
+        <header className="sticky top-0 z-20 flex h-14 items-center gap-4 border-line border-b bg-bg/90 px-4 backdrop-blur-md sm:gap-7 sm:px-8 lg:px-12">
           <Link to="/" aria-label="borer home" className="text-fg">
-            <Lockup height={22} />
+            <Lockup height={24} />
           </Link>
-          <nav className="flex items-center gap-4 text-soft text-sm sm:gap-5">
+          <nav aria-label="Main" className="flex items-center gap-4 text-soft text-sm sm:gap-5">
             {NAV.map((n) => (
               <Link
                 key={n.to}
                 to={n.to}
-                className={`hover:text-fg ${n.to === '/changelog' || n.to === '/sponsor' ? 'hidden md:inline' : ''}`}
-                activeProps={{ className: 'text-fg' }}
+                className={`hover:text-fg ${n.to === '/changelog' || n.to === '/sponsor' ? 'hidden lg:inline' : ''}`}
+                activeProps={{ className: 'text-fg!' }}
               >
                 {n.label}
               </Link>
@@ -102,14 +102,14 @@ export function Shell({ children }: { readonly children: ReactNode }) {
               GitHub
             </a>
           </nav>
-          <div className="ml-auto flex items-center gap-2.5">
+          <div className="ml-auto flex shrink-0 items-center gap-2">
             <button
               type="button"
               onClick={() => setSearching(true)}
               onPointerEnter={warmSearch}
               onFocus={warmSearch}
               aria-label="Search docs"
-              className="flex h-8 items-center gap-2 rounded-md border border-fg/10 bg-fg/[0.03] px-2.5 text-mute text-sm transition-colors hover:border-fg/25 hover:text-soft sm:w-60"
+              className="flex h-9 cursor-pointer items-center gap-2 rounded-lg border border-fg/10 bg-raised px-2.5 text-soft text-sm transition-colors hover:border-fg/25 hover:text-fg sm:w-48 xl:w-60"
             >
               <SearchIcon aria-hidden="true" size={14} strokeWidth={1.8} />
               <span className="hidden sm:inline">Search docs…</span>
@@ -120,10 +120,11 @@ export function Shell({ children }: { readonly children: ReactNode }) {
             <Link
               to="/docs/$slug"
               params={{ slug: 'install' }}
-              className="inline-flex h-8 items-center gap-2 rounded-md border border-fg/10 bg-fg/[0.03] pr-1.5 pl-2.5 font-medium text-fg text-sm transition-colors hover:border-fg/25"
+              aria-label="Download"
+              className="inline-flex h-9 items-center gap-2 rounded-lg border border-fg/15 px-2.5 font-medium text-fg text-sm transition-colors hover:border-fg/30 sm:pr-1.5"
             >
               <Download aria-hidden="true" size={14} strokeWidth={1.8} />
-              Download
+              <span className="hidden min-[380px]:inline">Download</span>
               <span className="ml-1 hidden text-mute sm:inline-flex">
                 <Kbd>D</Kbd>
               </span>

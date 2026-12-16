@@ -6,6 +6,7 @@
 import grain from '@borer/brand/assets/grain.png?url';
 import { MARK, spiral } from '@borer/brand/mark';
 import { type CSSProperties, type ReactNode, useEffect, useRef } from 'react';
+import { siModelcontextprotocol } from 'simple-icons';
 import { EASE_IN_OUT, EASE_OUT, loop, still } from './motion.ts';
 
 const C = Math.cos(Math.PI / 6);
@@ -696,7 +697,7 @@ export function Overlay({ period }: { readonly period: number }) {
 type Mark4 = readonly [number, number, number, number];
 
 /** What each way in draws on its slab's face. */
-const FACES: Readonly<Record<'app' | 'cli' | 'mcp', readonly Mark4[]>> = {
+const FACES: Readonly<Record<'app' | 'cli', readonly Mark4[]>> = {
   // A window: a title bar, a list on the left, lines of code on the right.
   app: [
     [16, 16, 88, 9],
@@ -711,26 +712,18 @@ const FACES: Readonly<Record<'app' | 'cli' | 'mcp', readonly Mark4[]>> = {
     ]),
     [28, 82, 8, 10],
   ],
-  // A plug: two prongs, the body, and the cable.
-  mcp: [
-    [46, 20, 6, 18],
-    [68, 20, 6, 18],
-    [38, 38, 44, 30],
-    [56, 68, 8, 34],
-  ],
 };
 
 /** One way into borer: its own slab floating over the engine slab every way shares. */
-export function Way({ kind, label }: { readonly kind: keyof typeof FACES; readonly label: string }) {
+export function Way({ kind, label }: { readonly kind: keyof typeof FACES | 'mcp'; readonly label: string }) {
   const s = 120;
   const r = 14;
   const engine: Box = { x: -s / 2, y: -s / 2, w: s, d: s, h: 18, r };
   const lows = turns(engine, 18);
   const highs = turns({ ...engine, z: 62, h: 12 }, 62);
-  const [bx, by] = at([-s / 2, s / 2, 9]);
   return (
     <Art
-      view={[-185, -150, 370, 230]}
+      view={[-166, -150, 332, 230]}
       label={`The ${label} over the engine every way shares`}
       layers={[
         {
@@ -758,10 +751,6 @@ export function Way({ kind, label }: { readonly kind: keyof typeof FACES; readon
                 const [, y2] = at(highs[i] ?? low);
                 return <line key={`${String(x1)}`} className="iso-post" x1={x1} x2={x1} y1={y1} y2={y2} />;
               })}
-              <line className="iso-lead" x1={bx - 8} x2={bx - 30} y1={by} y2={by} />
-              <text className="iso-label" x={bx - 36} y={by + 3.5} textAnchor="end">
-                engine
-              </text>
             </>
           ),
         },
@@ -777,17 +766,27 @@ export function Way({ kind, label }: { readonly kind: keyof typeof FACES; readon
               d={s}
               h={12}
               r={r}
-              top={FACES[kind].map(([x, y, w, h]) => (
-                <rect
-                  key={`${String(x)}-${String(y)}`}
-                  className="tex"
-                  x={x}
-                  y={y}
-                  width={w}
-                  height={h}
-                  rx="1.5"
-                />
-              ))}
+              top={
+                kind === 'mcp' ? (
+                  <path
+                    className="tex"
+                    d={siModelcontextprotocol.path}
+                    transform="translate(18 18) scale(3.5)"
+                  />
+                ) : (
+                  FACES[kind].map(([x, y, w, h]) => (
+                    <rect
+                      key={`${String(x)}-${String(y)}`}
+                      className="tex"
+                      x={x}
+                      y={y}
+                      width={w}
+                      height={h}
+                      rx="1.5"
+                    />
+                  ))
+                )
+              }
             />
           ),
         },

@@ -1,8 +1,6 @@
-import { HEADLINE, SUMMARY } from '@borer/brand/copy';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import {
-  AppWindow,
-  Bot,
+  ArrowUpRight,
   Cpu,
   Download,
   Droplets,
@@ -22,7 +20,6 @@ import {
   ShieldCheck,
   ShieldQuestionMark,
   Sigma,
-  SquareTerminal,
   Telescope,
   Timer,
   Zap,
@@ -34,6 +31,7 @@ import { ProductIcon } from '../ui/icon.tsx';
 import { InstallPicker } from '../ui/install.tsx';
 import { Hostile, IsoDefs, Layers, Overlay, Tile, Way } from '../ui/iso.tsx';
 import { cTint, Output, Panel } from '../ui/panel.tsx';
+import { PRODUCTS } from '../ui/products.ts';
 import { REPO } from '../ui/shell.tsx';
 
 export const Route = createFileRoute('/')({
@@ -55,50 +53,6 @@ const DEEP: Readonly<Record<Home['deep'][number]['name'], LucideIcon>> = {
   diff: GitCompareArrows,
   grep: ScanSearch,
 };
-
-/** The three ways in: what each draws, its icon, title, sentence, drawing label and link. */
-const WAYS = [
-  [
-    'app',
-    AppWindow,
-    'Desktop app',
-    'The engine in a native window, built on Zed’s crates and driven from the keyboard.',
-    'desktop app',
-    <a key="app" href={`${REPO}/releases`} className="text-fg underline decoration-dim underline-offset-4">
-      Download
-    </a>,
-  ],
-  [
-    'cli',
-    SquareTerminal,
-    'Command line',
-    'borer and a command: the same answers in a terminal, for people and for scripts.',
-    'command line',
-    <Link
-      key="cli"
-      to="/docs/$slug"
-      params={{ slug: 'quick-start' }}
-      className="text-fg underline decoration-dim underline-offset-4"
-    >
-      Quick start
-    </Link>,
-  ],
-  [
-    'mcp',
-    Bot,
-    'MCP server',
-    'borer with no arguments, registered with every MCP client it finds.',
-    'MCP server',
-    <Link
-      key="mcp"
-      to="/docs/$slug"
-      params={{ slug: 'install' }}
-      className="text-fg underline decoration-dim underline-offset-4"
-    >
-      Install
-    </Link>,
-  ],
-] as const;
 
 /** Seconds one cycle of the lit steps takes: three steps, 1.2 s each. */
 const CYCLE = 3.6;
@@ -129,62 +83,91 @@ function Home() {
   const find = output(sample('find'));
   const more = find.find((l) => l.includes('more rows'));
   return (
-    <div className="mx-auto max-w-[1120px] border-line border-x">
+    <div className="mx-3 mt-4 sm:mx-8 lg:mx-12">
       <IsoDefs />
-      <section className="grid items-center gap-12 px-6 pt-20 pb-24 sm:px-12 md:min-h-[min(760px,calc(100svh-3.5rem))] md:grid-cols-[1fr_auto] md:gap-10 md:py-28">
-        <div className="min-w-0">
-          <p className="mb-4 font-mono text-mute text-sm">Introducing borer</p>
-          <h1 className="text-balance font-medium text-[42px] leading-[1.05] tracking-[-0.03em] sm:text-[46px] xl:text-[54px]">
-            {HEADLINE}
-          </h1>
-          <p className="mt-6 max-w-[46ch] text-[17px] text-soft leading-relaxed">{SUMMARY}</p>
-          <div className="mt-9">
-            <InstallPicker plugin={d.plugin} id="copy-install" />
+      <section className="overflow-hidden rounded-[24px] border border-line">
+        <div className="grid items-center gap-6 px-5 pt-7 pb-10 sm:px-10 md:grid-cols-[minmax(0,1.35fr)_1fr] md:gap-8 md:py-16 lg:px-14 lg:py-20">
+          <div className="min-w-0">
+            <h1 className="text-balance font-medium text-[clamp(2.4rem,4.6vw,4.25rem)] leading-[1.05] tracking-[-0.045em]">
+              Reverse engineering in pure Rust.
+            </h1>
+            <p className="mt-5 max-w-[44ch] text-[17px] text-soft leading-relaxed">
+              Read a binary as pseudo-C and see what borer checked against the machine code. Work in a desktop
+              app, script the CLI or connect an AI assistant over MCP.
+            </p>
+            <div className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-2 lg:gap-x-5">
+              <a
+                href={`${REPO}/releases/latest`}
+                className="inline-flex h-11 items-center gap-2 rounded-xl bg-fg px-3 font-medium text-bg text-sm lg:px-4 transition-opacity hover:opacity-90"
+              >
+                <Download aria-hidden size={16} />
+                <span className="lg:hidden">Desktop app</span>
+                <span className="hidden lg:inline">Download desktop app</span>
+              </a>
+              <Link to="/docs" className="flex h-11 items-center gap-1.5 text-sm text-soft hover:text-fg">
+                Read the docs
+                <ArrowUpRight aria-hidden size={16} />
+              </Link>
+            </div>
+            <div className="mt-8">
+              <InstallPicker plugin={d.plugin} id="copy-install" />
+            </div>
           </div>
-          <div className="mt-5 flex flex-wrap items-center gap-3">
+          <div className="relative order-first flex items-center justify-center md:order-none">
+            <div aria-hidden className="hero-glow absolute size-[160%]" />
+            <CodeMark
+              codes={[
+                d.pseudo.join('  '),
+                find.filter((l) => !l.startsWith('#')).join('  '),
+                rows(sample('summary')).join('  '),
+                rows(sample('load')).join('  '),
+              ]}
+              className="relative size-32 sm:size-48 md:size-full md:max-w-[400px]"
+            />
+          </div>
+        </div>
+        <nav
+          aria-label="Start guides"
+          className="grid divide-y divide-line border-line border-t md:grid-cols-3 md:divide-x md:divide-y-0"
+        >
+          {PRODUCTS.map(({ slug, title, art, label }) => (
             <Link
+              key={slug}
               to="/docs/$slug"
-              params={{ slug: 'install' }}
-              className="inline-flex h-11 items-center gap-2 rounded-md bg-fg px-5 font-medium text-bg text-sm hover:opacity-90"
+              params={{ slug }}
+              className="group flex items-center gap-3 px-5 py-5 transition-colors hover:bg-raised focus-visible:-outline-offset-2 sm:px-8 md:gap-1 md:px-4 md:py-6"
             >
-              <Download aria-hidden="true" size={15} strokeWidth={2} />
-              Download a release
+              <span className="text-soft md:hidden">
+                <ProductIcon name={slug} size={18} />
+              </span>
+              <div aria-hidden className="hidden w-[38%] max-w-36 md:block">
+                <Way kind={art} label={title} />
+              </div>
+              <span className="font-medium text-base lg:text-lg">
+                <span className="md:hidden lg:inline">{title}</span>
+                <span className="hidden md:inline lg:hidden">{label}</span>
+              </span>
+              <ArrowUpRight
+                aria-hidden
+                size={17}
+                className="ml-auto shrink-0 text-soft group-hover:text-fg motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5 lg:mr-3"
+              />
             </Link>
-            <a
-              href={`${REPO}/releases`}
-              className="inline-flex h-11 items-center px-3 text-soft text-sm hover:text-fg"
-            >
-              Get the desktop app
-            </a>
-            <Link to="/docs" className="inline-flex h-11 items-center px-3 text-soft text-sm hover:text-fg">
-              Read the docs
-            </Link>
-          </div>
-        </div>
-        {/* The mark, written in borer's own output, leaning toward the pointer. */}
-        <div className="relative order-first flex items-center justify-center md:order-none md:pr-6">
-          <div aria-hidden="true" className="hero-glow absolute size-[160%]" />
-          <CodeMark
-            codes={[
-              d.pseudo.join('  '),
-              find.filter((l) => !l.startsWith('#')).join('  '),
-              rows(sample('summary')).join('  '),
-              rows(sample('load')).join('  '),
-            ]}
-            className="relative size-44 sm:size-56 md:size-[360px]"
-          />
-        </div>
+          ))}
+        </nav>
       </section>
 
-      <Heading sub="borer is a reverse engineering tool written from the first line for the people and the AI agents who use it.">
-        Why borer
+      <Heading
+        sub={`Excerpts from borer’s output for ${d.binary}. Timings are medians across the benchmark files.`}
+      >
+        From file to pseudo-C
       </Heading>
       <Grid>
         {ready.n === 0 ? null : (
           <Cell
             icon={Zap}
-            title="Blazing fast"
-            text={`Loads a binary and lists its functions in ${ready.time}, from a cold start. No project to import, no analysis to wait for. Median over ${String(ready.n)} binaries, measured with ${d.measured.build} on ${d.measured.date}.`}
+            title="Time to first function list"
+            text={`${ready.time} from a cold start to the function list, measured across ${String(ready.n)} binaries with ${d.measured.build} on ${d.measured.date}.`}
             art={
               <Sheen>
                 <Output lines={[call(sample('load')), ...output(sample('load')).slice(0, 10)]} />
@@ -194,8 +177,8 @@ function Home() {
         )}
         <Cell
           icon={ShieldCheck}
-          title="Checked, not guessed"
-          text="Every block of pseudo-C is replayed in an emulator and compared with the machine code. You see the score."
+          title="Checked output"
+          text="Each function’s header reports how much of the decompilation borer could check against the machine code."
           art={
             <div className="flex size-full items-end justify-end pt-6 pl-8">
               <Panel className="w-full rounded-r-none rounded-b-none border-r-0 border-b-0">
@@ -228,8 +211,8 @@ function Home() {
         />
         <Cell
           icon={ScrollText}
-          title="Short answers, on purpose"
-          text="Every list is filtered and paged on the server: a screen for a person, few tokens for an agent. Ask again with since= and get only what changed."
+          title="Paged results"
+          text="The server filters long lists into pages. Ask again with since= to see only the changes."
           art={
             <div className="flex size-full items-end pt-6 pr-8">
               <Output
@@ -255,8 +238,8 @@ function Home() {
         {whole.n === 0 ? null : (
           <Cell
             icon={Timer}
-            title="Every function, from cold"
-            text={`Decompiles all of a binary from a cold start in ${whole.time}, every block checked, on every core. Median over ${String(whole.n)} binaries, measured with ${d.measured.build} on ${d.measured.date}.`}
+            title="Whole-file decompilation"
+            text={`${whole.time} from a cold start through the last function, measured across ${String(whole.n)} binaries with ${d.measured.build} on ${d.measured.date}.`}
             art={
               <Sheen>
                 <Output lines={[call(sample('decompile')), ...output(sample('decompile')).slice(0, 10)]} />
@@ -266,8 +249,8 @@ function Home() {
         )}
       </Grid>
 
-      <Heading sub="No Java, no Python bridge, no host program. One Rust engine that reads the file itself, behind the desktop app, the CLI and the MCP server alike.">
-        Pure Rust, nothing in between
+      <Heading sub="The desktop app, CLI and MCP server read the same formats through one Rust engine.">
+        Supported clients and formats
       </Heading>
       <div className="border-line border-t">
         <Hub
@@ -282,15 +265,21 @@ function Home() {
           notes={[`and ${String(d.moreClients)} more`, d.arches.join(' · ')]}
         />
         <p className="px-6 pb-16 text-center text-[13px] text-mute">
-          Every architecture disassembles and decompiles. The check line covers all but RISC-V, the emulation
-          tools run on x86, x86-64 and arm64, and solving, unpacking and taint on x86 and x86-64.
+          <Link
+            to="/docs/$slug"
+            params={{ slug: 'platforms' }}
+            className="inline-flex items-center gap-2 text-sm text-soft hover:text-fg"
+          >
+            See support by architecture
+            <ArrowUpRight size={15} aria-hidden />
+          </Link>
         </p>
       </div>
       <Grid>
         <Cell
           icon={LayersIcon}
-          title="Its own engine"
-          text="Loader, lifter, emulator and decompiler, written from scratch. Nothing borrowed, no other tool underneath."
+          title="From bytes to code"
+          text="Borer loads the file and translates instructions into pseudo-C without starting another analysis tool."
           art={
             <div className="flex w-full flex-col items-center gap-4 px-6 pb-10">
               <div className="w-full max-w-[420px]">
@@ -302,8 +291,8 @@ function Home() {
         />
         <Cell
           icon={ShieldAlert}
-          title="Safe on any input"
-          text="Bounds-checked reads, capped scans, fuel-limited walks. A broken file gets an error, never a crash. Same input, same answer."
+          title="Handling malformed files"
+          text="Borer checks read boundaries and limits the work it spends scanning a damaged file."
           art={
             <div className="w-full max-w-[400px] px-6 pb-10">
               <Hostile />
@@ -312,7 +301,7 @@ function Home() {
         />
         <Cell
           icon={FileLock}
-          title="Never touches the binary"
+          title="Edits stay separate"
           text="Renames and comments start as dry runs and live in a separate project file."
           art={
             <div className="flex w-full flex-col items-center gap-4 px-6 pb-10">
@@ -325,8 +314,8 @@ function Home() {
         />
         <Cell
           icon={Telescope}
-          title="Deep analysis, one query"
-          text={`Taint, emulation, solving, devirtualization and unpacking are ${String(d.resources)} borer:// resources. Ask by URI, get one paged answer.`}
+          title="Resource reference"
+          text={`Browse ${String(d.resources)} borer:// resources by the questions they answer.`}
           art={
             <div className="w-full self-start px-7 pb-9 sm:px-9">
               <ul className="border-line border-y">
@@ -364,85 +353,46 @@ function Home() {
         />
       </Grid>
 
-      <Heading sub="It says what it knows, what it does not, and where each answer came from.">
-        Answers you can check
-      </Heading>
+      <Heading>How to read the results</Heading>
       <Grid>
         <Cell
           icon={ShieldQuestionMark}
-          title="It says what it could not prove"
-          text="Each function’s header says what its check covered and what it did not, and code it cannot model stays as /* asm */ instead of a guess."
+          title="Coverage"
+          text="A function’s header shows the scope of its check. Unsupported instructions stay visible as /* asm */."
         />
         <Cell
           icon={Cpu}
-          title="Code runs in its own emulator"
-          text="Emulation, unpacking and certify run the binary’s code on borer’s own model of the machine, not on yours."
+          title="Emulation"
+          text="Borer models the processor and memory to follow code without launching the binary."
         />
         <Cell
           icon={Repeat}
-          title="Same question, same bytes"
-          text="Ask the same question about the same binary and get the same bytes back, on one core or on all of them."
+          title="Reproducibility"
+          text="Repeat a query on the same binary and get the same results across thread counts."
         />
         <Cell
           icon={Hash}
-          title="Every answer names its evidence"
-          text="Each answer ends with an id, so you or your agent can cite it and read the answer back by that id."
+          title="Evidence"
+          text="Use the evidence ID at the end of a response to cite it or look it up again."
         />
       </Grid>
 
-      <Heading sub="A desktop app, a command line and an MCP server over the same engine, with the same answers.">
-        One engine, three ways in
-      </Heading>
-      <div className="grid border-line border-t md:grid-cols-3 [&>*:nth-child(n+2)]:border-t md:[&>*:nth-child(n+2)]:border-t-0 md:[&>*:nth-child(n+2)]:border-l [&>*]:border-line">
-        {WAYS.map(([kind, icon, title, text, label, link]) => (
-          <Cell
-            key={kind}
-            icon={icon}
-            title={title}
-            text={
-              <>
-                {text}
-                <span className="mt-2 block">{link}</span>
-              </>
-            }
-            art={
-              <div className="w-full max-w-[420px] px-6 pb-10">
-                <Way kind={kind} label={label} />
-              </div>
-            }
-          />
-        ))}
-      </div>
-
-      <section className="flex flex-col items-center border-line border-t px-6 py-28 text-center">
+      <section className="flex flex-col items-center px-6 py-24 text-center">
         <h2 className="max-w-[18ch] font-medium text-[40px] leading-[1.05] tracking-[-0.03em] sm:text-[52px]">
-          A reverse engineer for you and your agent.
+          Get started with borer
         </h2>
-        <p className="mt-6 max-w-[48ch] text-[17px] text-soft leading-relaxed">
-          No Java, no project to set up. Open the desktop app, script the CLI, or let the MCP server register
-          itself with every client it finds.
-        </p>
         <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-          <Link
-            to="/docs/$slug"
-            params={{ slug: 'install' }}
-            className="inline-flex h-11 items-center gap-2 rounded-md bg-fg px-5 font-medium text-bg text-sm hover:opacity-90"
-          >
-            <Download aria-hidden="true" size={15} strokeWidth={2} />
-            Get borer
-          </Link>
-          <a
-            href={`${REPO}/releases`}
-            className="inline-flex h-11 items-center rounded-md border border-fg/15 px-5 text-soft text-sm transition-colors hover:border-fg/40 hover:text-fg"
-          >
-            Desktop app
-          </a>
-          <Link
-            to="/docs"
-            className="inline-flex h-11 items-center rounded-md border border-fg/15 px-5 text-soft text-sm transition-colors hover:border-fg/40 hover:text-fg"
-          >
-            Read the docs
-          </Link>
+          {PRODUCTS.map(({ slug, title }) => (
+            <Link
+              key={slug}
+              to="/docs/$slug"
+              params={{ slug }}
+              className="inline-flex h-11 items-center gap-2 rounded-xl border border-fg/15 px-5 text-soft text-sm transition-colors hover:border-fg/40 hover:text-fg"
+            >
+              <ProductIcon name={slug} size={16} />
+              {title}
+            </Link>
+          ))}
         </div>
         <ul className="mt-14 flex flex-wrap items-center justify-center gap-x-7 gap-y-4 text-mute">
           {d.clients.map((name) => (
