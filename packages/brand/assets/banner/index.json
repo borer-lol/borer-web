@@ -1,0 +1,560 @@
+[
+  {
+    "layout": "split",
+    "size": "2560x800",
+    "theme": "dark",
+    "file": "banner/banner-dark.png"
+  },
+  {
+    "layout": "split",
+    "size": "2560x800",
+    "theme": "light",
+    "file": "banner/banner-light.png"
+  },
+  {
+    "layout": "split",
+    "size": "1280x640",
+    "theme": "dark",
+    "file": "banner/social-preview.png"
+  },
+  {
+    "layout": "split",
+    "size": "1200x630",
+    "theme": "dark",
+    "file": "banner/og.png"
+  },
+  {
+    "layout": "split",
+    "size": "1500x500",
+    "theme": "dark",
+    "file": "banner/x-header.png"
+  },
+  {
+    "layout": "split",
+    "size": "960x540",
+    "theme": "dark",
+    "file": "banner/discord-banner.png"
+  },
+  {
+    "layout": "split",
+    "size": "1920x1080",
+    "theme": "dark",
+    "file": "banner/discord-splash.png"
+  },
+  {
+    "layout": "hero",
+    "size": "2560x800",
+    "theme": "dark",
+    "file": "banner/hero/2560x800-dark.png"
+  },
+  {
+    "layout": "hero",
+    "size": "2560x800",
+    "theme": "light",
+    "file": "banner/hero/2560x800-light.png"
+  },
+  {
+    "layout": "hero",
+    "size": "1280x640",
+    "theme": "dark",
+    "file": "banner/hero/1280x640-dark.png"
+  },
+  {
+    "layout": "hero",
+    "size": "1280x640",
+    "theme": "light",
+    "file": "banner/hero/1280x640-light.png"
+  },
+  {
+    "layout": "hero",
+    "size": "1200x630",
+    "theme": "dark",
+    "file": "banner/hero/1200x630-dark.png"
+  },
+  {
+    "layout": "hero",
+    "size": "1200x630",
+    "theme": "light",
+    "file": "banner/hero/1200x630-light.png"
+  },
+  {
+    "layout": "hero",
+    "size": "1500x500",
+    "theme": "dark",
+    "file": "banner/hero/1500x500-dark.png"
+  },
+  {
+    "layout": "hero",
+    "size": "1500x500",
+    "theme": "light",
+    "file": "banner/hero/1500x500-light.png"
+  },
+  {
+    "layout": "hero",
+    "size": "1920x1080",
+    "theme": "dark",
+    "file": "banner/hero/1920x1080-dark.png"
+  },
+  {
+    "layout": "hero",
+    "size": "1920x1080",
+    "theme": "light",
+    "file": "banner/hero/1920x1080-light.png"
+  },
+  {
+    "layout": "hero",
+    "size": "1080x1080",
+    "theme": "dark",
+    "file": "banner/hero/1080x1080-dark.png"
+  },
+  {
+    "layout": "hero",
+    "size": "1080x1080",
+    "theme": "light",
+    "file": "banner/hero/1080x1080-light.png"
+  },
+  {
+    "layout": "minimal",
+    "size": "2560x800",
+    "theme": "dark",
+    "file": "banner/minimal/2560x800-dark.png"
+  },
+  {
+    "layout": "minimal",
+    "size": "2560x800",
+    "theme": "light",
+    "file": "banner/minimal/2560x800-light.png"
+  },
+  {
+    "layout": "minimal",
+    "size": "1280x640",
+    "theme": "dark",
+    "file": "banner/minimal/1280x640-dark.png"
+  },
+  {
+    "layout": "minimal",
+    "size": "1280x640",
+    "theme": "light",
+    "file": "banner/minimal/1280x640-light.png"
+  },
+  {
+    "layout": "minimal",
+    "size": "1200x630",
+    "theme": "dark",
+    "file": "banner/minimal/1200x630-dark.png"
+  },
+  {
+    "layout": "minimal",
+    "size": "1200x630",
+    "theme": "light",
+    "file": "banner/minimal/1200x630-light.png"
+  },
+  {
+    "layout": "minimal",
+    "size": "1500x500",
+    "theme": "dark",
+    "file": "banner/minimal/1500x500-dark.png"
+  },
+  {
+    "layout": "minimal",
+    "size": "1500x500",
+    "theme": "light",
+    "file": "banner/minimal/1500x500-light.png"
+  },
+  {
+    "layout": "minimal",
+    "size": "1920x1080",
+    "theme": "dark",
+    "file": "banner/minimal/1920x1080-dark.png"
+  },
+  {
+    "layout": "minimal",
+    "size": "1920x1080",
+    "theme": "light",
+    "file": "banner/minimal/1920x1080-light.png"
+  },
+  {
+    "layout": "minimal",
+    "size": "1080x1080",
+    "theme": "dark",
+    "file": "banner/minimal/1080x1080-dark.png"
+  },
+  {
+    "layout": "minimal",
+    "size": "1080x1080",
+    "theme": "light",
+    "file": "banner/minimal/1080x1080-light.png"
+  },
+  {
+    "layout": "logo",
+    "size": "2560x800",
+    "theme": "dark",
+    "file": "banner/logo/2560x800-dark.png"
+  },
+  {
+    "layout": "logo",
+    "size": "2560x800",
+    "theme": "light",
+    "file": "banner/logo/2560x800-light.png"
+  },
+  {
+    "layout": "logo",
+    "size": "1280x640",
+    "theme": "dark",
+    "file": "banner/logo/1280x640-dark.png"
+  },
+  {
+    "layout": "logo",
+    "size": "1280x640",
+    "theme": "light",
+    "file": "banner/logo/1280x640-light.png"
+  },
+  {
+    "layout": "logo",
+    "size": "1200x630",
+    "theme": "dark",
+    "file": "banner/logo/1200x630-dark.png"
+  },
+  {
+    "layout": "logo",
+    "size": "1200x630",
+    "theme": "light",
+    "file": "banner/logo/1200x630-light.png"
+  },
+  {
+    "layout": "logo",
+    "size": "1500x500",
+    "theme": "dark",
+    "file": "banner/logo/1500x500-dark.png"
+  },
+  {
+    "layout": "logo",
+    "size": "1500x500",
+    "theme": "light",
+    "file": "banner/logo/1500x500-light.png"
+  },
+  {
+    "layout": "logo",
+    "size": "1920x1080",
+    "theme": "dark",
+    "file": "banner/logo/1920x1080-dark.png"
+  },
+  {
+    "layout": "logo",
+    "size": "1920x1080",
+    "theme": "light",
+    "file": "banner/logo/1920x1080-light.png"
+  },
+  {
+    "layout": "logo",
+    "size": "1080x1080",
+    "theme": "dark",
+    "file": "banner/logo/1080x1080-dark.png"
+  },
+  {
+    "layout": "logo",
+    "size": "1080x1080",
+    "theme": "light",
+    "file": "banner/logo/1080x1080-light.png"
+  },
+  {
+    "layout": "short-humans",
+    "size": "2560x800",
+    "theme": "dark",
+    "file": "banner/short-humans/2560x800-dark.png"
+  },
+  {
+    "layout": "short-humans",
+    "size": "2560x800",
+    "theme": "light",
+    "file": "banner/short-humans/2560x800-light.png"
+  },
+  {
+    "layout": "short-humans",
+    "size": "1280x640",
+    "theme": "dark",
+    "file": "banner/short-humans/1280x640-dark.png"
+  },
+  {
+    "layout": "short-humans",
+    "size": "1280x640",
+    "theme": "light",
+    "file": "banner/short-humans/1280x640-light.png"
+  },
+  {
+    "layout": "short-humans",
+    "size": "1200x630",
+    "theme": "dark",
+    "file": "banner/short-humans/1200x630-dark.png"
+  },
+  {
+    "layout": "short-humans",
+    "size": "1200x630",
+    "theme": "light",
+    "file": "banner/short-humans/1200x630-light.png"
+  },
+  {
+    "layout": "short-humans",
+    "size": "1500x500",
+    "theme": "dark",
+    "file": "banner/short-humans/1500x500-dark.png"
+  },
+  {
+    "layout": "short-humans",
+    "size": "1500x500",
+    "theme": "light",
+    "file": "banner/short-humans/1500x500-light.png"
+  },
+  {
+    "layout": "short-humans",
+    "size": "1920x1080",
+    "theme": "dark",
+    "file": "banner/short-humans/1920x1080-dark.png"
+  },
+  {
+    "layout": "short-humans",
+    "size": "1920x1080",
+    "theme": "light",
+    "file": "banner/short-humans/1920x1080-light.png"
+  },
+  {
+    "layout": "short-humans",
+    "size": "1080x1080",
+    "theme": "dark",
+    "file": "banner/short-humans/1080x1080-dark.png"
+  },
+  {
+    "layout": "short-humans",
+    "size": "1080x1080",
+    "theme": "light",
+    "file": "banner/short-humans/1080x1080-light.png"
+  },
+  {
+    "layout": "short-fast",
+    "size": "2560x800",
+    "theme": "dark",
+    "file": "banner/short-fast/2560x800-dark.png"
+  },
+  {
+    "layout": "short-fast",
+    "size": "2560x800",
+    "theme": "light",
+    "file": "banner/short-fast/2560x800-light.png"
+  },
+  {
+    "layout": "short-fast",
+    "size": "1280x640",
+    "theme": "dark",
+    "file": "banner/short-fast/1280x640-dark.png"
+  },
+  {
+    "layout": "short-fast",
+    "size": "1280x640",
+    "theme": "light",
+    "file": "banner/short-fast/1280x640-light.png"
+  },
+  {
+    "layout": "short-fast",
+    "size": "1200x630",
+    "theme": "dark",
+    "file": "banner/short-fast/1200x630-dark.png"
+  },
+  {
+    "layout": "short-fast",
+    "size": "1200x630",
+    "theme": "light",
+    "file": "banner/short-fast/1200x630-light.png"
+  },
+  {
+    "layout": "short-fast",
+    "size": "1500x500",
+    "theme": "dark",
+    "file": "banner/short-fast/1500x500-dark.png"
+  },
+  {
+    "layout": "short-fast",
+    "size": "1500x500",
+    "theme": "light",
+    "file": "banner/short-fast/1500x500-light.png"
+  },
+  {
+    "layout": "short-fast",
+    "size": "1920x1080",
+    "theme": "dark",
+    "file": "banner/short-fast/1920x1080-dark.png"
+  },
+  {
+    "layout": "short-fast",
+    "size": "1920x1080",
+    "theme": "light",
+    "file": "banner/short-fast/1920x1080-light.png"
+  },
+  {
+    "layout": "short-fast",
+    "size": "1080x1080",
+    "theme": "dark",
+    "file": "banner/short-fast/1080x1080-dark.png"
+  },
+  {
+    "layout": "short-fast",
+    "size": "1080x1080",
+    "theme": "light",
+    "file": "banner/short-fast/1080x1080-light.png"
+  },
+  {
+    "layout": "short-next",
+    "size": "2560x800",
+    "theme": "dark",
+    "file": "banner/short-next/2560x800-dark.png"
+  },
+  {
+    "layout": "short-next",
+    "size": "2560x800",
+    "theme": "light",
+    "file": "banner/short-next/2560x800-light.png"
+  },
+  {
+    "layout": "short-next",
+    "size": "1280x640",
+    "theme": "dark",
+    "file": "banner/short-next/1280x640-dark.png"
+  },
+  {
+    "layout": "short-next",
+    "size": "1280x640",
+    "theme": "light",
+    "file": "banner/short-next/1280x640-light.png"
+  },
+  {
+    "layout": "short-next",
+    "size": "1200x630",
+    "theme": "dark",
+    "file": "banner/short-next/1200x630-dark.png"
+  },
+  {
+    "layout": "short-next",
+    "size": "1200x630",
+    "theme": "light",
+    "file": "banner/short-next/1200x630-light.png"
+  },
+  {
+    "layout": "short-next",
+    "size": "1500x500",
+    "theme": "dark",
+    "file": "banner/short-next/1500x500-dark.png"
+  },
+  {
+    "layout": "short-next",
+    "size": "1500x500",
+    "theme": "light",
+    "file": "banner/short-next/1500x500-light.png"
+  },
+  {
+    "layout": "short-next",
+    "size": "1920x1080",
+    "theme": "dark",
+    "file": "banner/short-next/1920x1080-dark.png"
+  },
+  {
+    "layout": "short-next",
+    "size": "1920x1080",
+    "theme": "light",
+    "file": "banner/short-next/1920x1080-light.png"
+  },
+  {
+    "layout": "short-next",
+    "size": "1080x1080",
+    "theme": "dark",
+    "file": "banner/short-next/1080x1080-dark.png"
+  },
+  {
+    "layout": "short-next",
+    "size": "1080x1080",
+    "theme": "light",
+    "file": "banner/short-next/1080x1080-light.png"
+  },
+  {
+    "layout": "plate",
+    "size": "2560x800",
+    "theme": "dark",
+    "file": "banner/plate/2560x800-dark.png"
+  },
+  {
+    "layout": "plate",
+    "size": "2560x800",
+    "theme": "light",
+    "file": "banner/plate/2560x800-light.png"
+  },
+  {
+    "layout": "plate",
+    "size": "1280x640",
+    "theme": "dark",
+    "file": "banner/plate/1280x640-dark.png"
+  },
+  {
+    "layout": "plate",
+    "size": "1280x640",
+    "theme": "light",
+    "file": "banner/plate/1280x640-light.png"
+  },
+  {
+    "layout": "plate",
+    "size": "1200x630",
+    "theme": "dark",
+    "file": "banner/plate/1200x630-dark.png"
+  },
+  {
+    "layout": "plate",
+    "size": "1200x630",
+    "theme": "light",
+    "file": "banner/plate/1200x630-light.png"
+  },
+  {
+    "layout": "plate",
+    "size": "1500x500",
+    "theme": "dark",
+    "file": "banner/plate/1500x500-dark.png"
+  },
+  {
+    "layout": "plate",
+    "size": "1500x500",
+    "theme": "light",
+    "file": "banner/plate/1500x500-light.png"
+  },
+  {
+    "layout": "plate",
+    "size": "1920x1080",
+    "theme": "dark",
+    "file": "banner/plate/1920x1080-dark.png"
+  },
+  {
+    "layout": "plate",
+    "size": "1920x1080",
+    "theme": "light",
+    "file": "banner/plate/1920x1080-light.png"
+  },
+  {
+    "layout": "plate",
+    "size": "1080x1080",
+    "theme": "dark",
+    "file": "banner/plate/1080x1080-dark.png"
+  },
+  {
+    "layout": "plate",
+    "size": "1080x1080",
+    "theme": "light",
+    "file": "banner/plate/1080x1080-light.png"
+  },
+  {
+    "layout": "strip",
+    "size": "3000x600",
+    "theme": "dark",
+    "file": "banner/strip/3000x600-dark.png"
+  },
+  {
+    "layout": "strip",
+    "size": "3000x600",
+    "theme": "light",
+    "file": "banner/strip/3000x600-light.png"
+  }
+]

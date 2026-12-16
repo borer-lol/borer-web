@@ -1,0 +1,15 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "ignoreBinaries": ["ffmpeg"],
+  "workspaces": {
+    ".": {},
+    "apps/web": {
+      "entry": ["src/routes/**/*.tsx"]
+    },
+    "packages/brand": {
+      "entry": ["src/wordmark.ts", "src/grain.ts", "src/pages/**/*.ts"],
+      "ignoreDependencies": ["@fontsource/ibm-plex-sans", "@fontsource/ibm-plex-mono"]
+    },
+    "packages/data": {}
+  }
+}

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"><link rel="stylesheet" href="./stage.css">
+<style>
+.stage { position: absolute; left: 120px; right: 120px; top: 300px; }
+.stage pre { font: 30px/1.65 'IBM Plex Mono', monospace; color: var(--brand-soft); white-space: pre; }
+.a, .c { color: var(--brand-mute); } .k { color: var(--brand-fg); }
+.grid { display: grid; grid-template-columns: repeat(12, 64px); gap: 14px; margin-top: 12px; }
+.cell { height: 64px; background: var(--brand-dim); position: relative; }
+.cell::after { content: ''; position: absolute; inset: 0; background: var(--brand-fg); opacity: var(--on, 0); }
+.check { margin-top: 56px; font: 30px 'IBM Plex Mono', monospace; color: var(--brand-mute); }
+.check b { color: var(--brand-fg); font-weight: 400; }
+#bore { position: absolute; inset: 0; opacity: .5; }
+</style></head>
+<body>
+<div class="lit"></div>
+<div class="say" id="say"></div>
+<div id="bore"></div>
+<div id="stages"></div>
+<div class="where">notepad.exe, sub_140001094</div>
+<div class="grain"></div>
+<div id="fade"></div>
+<script type="module" src="./layers.ts"></script>
+</body></html>

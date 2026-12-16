@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.output/
+.tanstack/
+.wrangler/
+apps/web/generated/
+*.log
+scripts/_*.ts
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.railway/

@@ -1,0 +1,7 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": { "types": ["node"] },
+  "include": ["."],
+  // Local review scripts (gitignored) are not part of the checked tree.
+  "exclude": ["_*.ts"]
+}

@@ -1,0 +1,40 @@
+{
+  "binary": "notepad.exe",
+  "samples": [
+    {
+      "id": "load",
+      "tool": "load_binary",
+      "args": {
+        "path": "C:\\Windows\\WinSxS\\amd64_microsoft-windows-notepad_31bf3856ad364e35_10.0.26100.9278_none_0af8678a1ff0a8d5\\notepad.exe"
+      },
+      "output": "path:    C:\\Windows\\WinSxS\\amd64_microsoft-windows-notepad_31bf3856ad364e35_10.0.26100.9278_none_0af8678a1ff0a8d5\\notepad.exe\nsize:    360448 bytes\nformat:  PE   arch: x86-64 (64-bit)\nbase:    0x140000000   entry: 0x1400019c0\nsections (8):\n  name           va            vsize     file_off  size      rwx  entropy\n  .text          0x140001000  0x267e2   0x1000    0x27000   r-x   6.24\n  fothk          0x140028000  0x1000    0x28000   0x1000    r-x   0.02\n  .rdata         0x140029000  0xa6c8    0x29000   0xb000    r--   5.58\n  .data          0x140034000  0x2740    0x34000   0x1000    rw-   1.62\n  .pdata         0x140037000  0x1218    0x35000   0x2000    r--   3.32\n  .didat         0x140039000  0xf8      0x37000   0x1000    rw-   0.25\n  .rsrc          0x14003a000  0x1e1d0   0x38000   0x1f000   r--   6.97\n  .reloc         0x140059000  0x35c     0x57000   0x1000    r--   1.62\nimports: 340 (25 delay-loaded)  [GDI32.dll!SetMapMode, GDI32.dll!SetViewportExtEx, GDI32.dll!SetWindowExtEx, GDI32.dll!LPtoDP, GDI32.dll!SetBkMode, GDI32.dll!GetTextMetricsW, GDI32.dll!TextOutW, GDI32.dll!AbortDoc, GDI32.dll!EndDoc, GDI32.dll!SetAbortProc], ...\nexports: 0\nlocals:  514 named functions\npdb:     1182 symbols applied\nimage:   kind exe   linked stamp 0x112f10a4   linker 14.38   subsystem gui\nmitigations: aslr high-entropy-va dep cfg seh   missing: -\ndebug:   notepad.pdb (pdb 7C615E8830F1E7745577F37A0DDC2E7E1)\nnotes:   unsigned   checksum 0x5c23e verified   unwind 386 functions\ndirs:    import resource exception reloc debug load-config iat delay-import\nrich:    11 tools (product.build x objects): 0x1.0 x1380, 0x93.30729 x94, 0x105.33145 x31, 0x108.33145 x28, 0x104.33145 x11, 0x101.33145 x7, ... 5 more\nrsrc:    named icon group_icon version manifest\nversion: CompanyName \"Microsoft Corporation\"  ProductName \"Microsoft® Windows® Operating System\"  FileDescription \"Notepad\"  FileVersion \"10.0.26100.9278 (WinBuild.160101.0800)\"  ProductVersion \"10.0.26100.9278\"  InternalName \"Notepad\"  OriginalFilename \"NOTEPAD.EXE\"  LegalCopyright \"© Microsoft Corporation. All rights reserved.\"\nmanifest: requestedExecutionLevel=asInvoker  uiAccess=false  dpiAwareness=PerMonitorV2  longPathAware=true\nlibraries (50): COMCTL32.dll, GDI32.dll, USER32.dll, api-ms-win-base-util-l1-1-0.dll, api-ms-win-core-com-l1-1-0.dll, api-ms-win-core-datetime-l1-1-0.dll, api-ms-win-core-debug-l1-1-0.dll, api-ms-win-core-delayload-l1-1-0.dll, api-ms-win-core-delayload-l1-1-1.dll, api-ms-win-core-errorhandling-l1-1-0.dll, api-ms-win-core-file-l1-1-0.dll, api-ms-win-core-handle-l1-1-0.dll, ...\nbuilt:   MSVC, cl 19.38 build 33145, Visual Studio 2022 17.8 (high: Rich header linker entry 0x102.33145; objects by language: MASM 5, C 11, C++ 31, C LTCG 28)\nhashes:  md5 8a1d8175ccca97054cdb25acbb4cc07e  sha256 468ffe129c395abf6b21a09efdf261910a95fb98aa982ead73caa7b2b684577e  imphash aa9e7e1bd35e47c6de05df960241a986  tlsh T1B8749D5DA2A918D4FD7B41788802C656D6B2F8315325E2EF02D0C13D8F67AD8793EF62\n# next: query borer://triage (a whole triage in one call)\n# since=8f98922c\n# evidence: 1-218b9301\n"
+    },
+    {
+      "id": "find",
+      "tool": "find_function_by_string",
+      "args": {
+        "filter": "Software\\Microsoft\\Notepad",
+        "limit": 5
+      },
+      "output": "# showing 5 of 7 rows: 8 function/string pairs match 'Software\\Microsoft\\Notepad' across 3 strings in 7 functions\n# strings: 1=L\"Software\\Microsoft\\Notepad\" 2=L\"Software\\Microsoft\\Notepad\\DefaultFonts\"\n# entry name: string numbers\n0x14000aac4 DismissBanner: 1\n0x14000b3e4 TryCreateStoreBanner: 1\n0x140012a2c GetGlobals: 1 2\n0x14001ea18 RegGetIntSaveDefault: 1\n0x14001eee0 SaveGlobals: 1\n# 2 more rows; offset=5 for the next page\n# evidence: 2-383d1b5f\n"
+    },
+    {
+      "id": "summary",
+      "tool": "function_summary",
+      "args": {
+        "address": "0x140012a2c"
+      },
+      "output": "name:     GetGlobals\nentry:    0x140012a2c\nrange:    0x140012a2c..0x140012f32 (1286 bytes)\nreturns:  nothing a caller uses\neffects:  writes g32_140035654, g32_140035658, g32_14003565c, g32_140035660, g8_140035664, g8_140035665, g8_140035666, g8_140035667 (+12 more); reads g16_14002b664, g32_14002b660, g64_14003566c, g64_140035730\nshape:    51 blocks, 257 instrs\ncallers:  1 [NPInit]\ncallees:  7 [RegGetInt, RegGetIntSaveDefault, RegGetString, __security_check_cookie, api-ms-win-core-registry-l1-1-0.dll!RegCloseKey, api-ms-win-core-registry-l1-1-0.dll!RegOpenKeyExW, memset]\nstrings:  0x14002aee8 L\"Software\\Microsoft\\Notepad\"; 0x14002b648 L\"Lucida Console\"; 0x14002b648 L\"Lucida Console\" +0x10; 0x14002b320 L\"lfEscapement\"; 0x14002b340 L\"lfOrientation\"; 0x14002b360 L\"lfWeight\"; 0x14002b378 L\"lfItalic\"; 0x14002b390 L\"lfUnderline\"; 0x14002b3a8 L\"lfStrikeOut\"; 0x14002b3c0 L\"lfCharSet\"; 0x14002b3d8 L\"lfOutPrecision\"; 0x14002b3f8 L\"lfClipPrecision\" (+27 more)\ndata:     0x140034400 (.data); 0x14002b660 (.rdata); 0x14002b664 (.rdata); 0x140035654 (.data); 0x140035658 (.data); 0x14003565c (.data); 0x140035660 (.data); 0x140035664 (.data); 0x140035665 (.data); 0x140035666 (.data); 0x140035667 (.data); 0x140035668 (.data) (+26 more)\n# since=cd9a1292\n# evidence: 3-fda009b1\n"
+    },
+    {
+      "id": "decompile",
+      "tool": "decompile",
+      "args": {
+        "address": "0x140012a2c",
+        "detail": "skeleton",
+        "limit": 22
+      },
+      "output": "// showing 22 of 91 lines from 0; offset=22 continues\n    1  // void GetGlobals() @ 0x140012a2c: 257 instructions, 51 blocks\n    2  // checked vs binary: statements as emitted, 51/51 blocks: 49 proved, 2 tested x3 states; unchecked: C spelling, later text passes\n    3  // warn: callee RegGetIntSaveDefault: no prototype in the text, so arguments and result are guesses; undeclared g64_14003566c, szSearch, szReplace, chPageText (+1 more): read but declared nowhere\n    4  // folded: /GS cookie in local_10, 1 check; calls to __security_check_cookie are left out (still replayed)\n    5  // effects: writes g32_140035654, g32_140035658, g32_14003565c, g32_140035660, g8_140035664, g8_140035665, g8_140035666, g8_140035667 (+12 more); reads g16_14002b664, g32_14002b660, g64_14003566c, g64_140035730\n    6  ...\n    7  extern uint64_t RegGetInt(uint64_t, uint64_t, uint64_t);\n    8  extern void RegGetString(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);\n    9  extern void *memset(void *s, int c, size_t n);\n   10  ...\n   11  memset(local_c0, 0, 92);\n   12  ...\n   13  if (RegOpenKeyExW(HKEY_CURRENT_USER, L\"Software\\\\Microsoft\\\\Notepad\", REG_OPTION_NON_VOLATILE, KEY_READ, &local_d0) == 0) { ... } else {\n   14    ...\n   15  }\n   16  ...\n   17  var2 = RegGetInt(var1, L\"lfEscapement\", *(uint32_t*)&local_c0[8]);\n   18  ...\n   19  var3 = RegGetInt(local_d0, L\"lfOrientation\", *(uint32_t*)&local_c0[0xc]);\n   20  ...\n   21  var4 = RegGetInt(local_d0, L\"lfWeight\", *(uint32_t*)&local_c0[0x10]);\n   22  ...\n# since=e4dc9425\n# evidence: 4-e8b92e6f\n"
+    }
+  ]
+}

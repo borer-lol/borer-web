@@ -1,0 +1,141 @@
+{
+  "machine": "AMD Ryzen 7 9800X3D 8-Core Processor, 8 cores / 16 threads, 31 GB, Windows 11",
+  "versions": "borer 0.2.1, Ghidra 12.1.4 headless, Java 25.0.3",
+  "date": "2026-10-21",
+  "installMb": {
+    "borer": 26.9,
+    "ghidra": 1154
+  },
+  "rows": [
+    {
+      "binary": "notepad.exe",
+      "mb": 0.34,
+      "tool": "borer",
+      "functions": 481,
+      "readyColdS": 0.053,
+      "readyWarmS": 0.049,
+      "decompileP50Ms": 1.81,
+      "decompileP95Ms": 8.11,
+      "decompileMeanMs": 3.27,
+      "allFps": 1078.4,
+      "peakMb": 50
+    },
+    {
+      "binary": "notepad.exe",
+      "mb": 0.34,
+      "tool": "ghidra",
+      "functions": 474,
+      "readyColdS": 146.751,
+      "readyWarmS": 3.889,
+      "decompileP50Ms": 2.65,
+      "decompileP95Ms": 24.84,
+      "decompileMeanMs": 5.38,
+      "allFps": 7.5,
+      "peakMb": 2368
+    },
+    {
+      "binary": "msvcrt.dll",
+      "mb": 0.68,
+      "tool": "borer",
+      "functions": 1891,
+      "readyColdS": 0.072,
+      "readyWarmS": 0.069,
+      "decompileP50Ms": 1.93,
+      "decompileP95Ms": 20.65,
+      "decompileMeanMs": 4.82,
+      "allFps": 6018.1,
+      "peakMb": 65
+    },
+    {
+      "binary": "msvcrt.dll",
+      "mb": 0.68,
+      "tool": "ghidra",
+      "functions": 1920,
+      "readyColdS": 24.74,
+      "readyWarmS": 3.684,
+      "decompileP50Ms": 3.81,
+      "decompileP95Ms": 27.51,
+      "decompileMeanMs": 8.62,
+      "allFps": 337.2,
+      "peakMb": 1322
+    },
+    {
+      "binary": "sqlite3.dll",
+      "mb": 1.51,
+      "tool": "borer",
+      "functions": 2563,
+      "readyColdS": 0.113,
+      "readyWarmS": 0.107,
+      "decompileP50Ms": 3.23,
+      "decompileP95Ms": 36.86,
+      "decompileMeanMs": 9.62,
+      "allFps": 2681.7,
+      "peakMb": 78
+    },
+    {
+      "binary": "sqlite3.dll",
+      "mb": 1.51,
+      "tool": "ghidra",
+      "functions": 2428,
+      "readyColdS": 54.113,
+      "readyWarmS": 3.724,
+      "decompileP50Ms": 5.35,
+      "decompileP95Ms": 78.37,
+      "decompileMeanMs": 17.55,
+      "allFps": 253.7,
+      "peakMb": 1662
+    },
+    {
+      "binary": "ntdll.dll",
+      "mb": 2.44,
+      "tool": "borer",
+      "functions": 4441,
+      "readyColdS": 0.138,
+      "readyWarmS": 0.133,
+      "decompileP50Ms": 2.33,
+      "decompileP95Ms": 16.64,
+      "decompileMeanMs": 4.34,
+      "allFps": 4968.2,
+      "peakMb": 78
+    },
+    {
+      "binary": "ntdll.dll",
+      "mb": 2.44,
+      "tool": "ghidra",
+      "functions": 4545,
+      "readyColdS": 31.231,
+      "readyWarmS": 3.761,
+      "decompileP50Ms": 3.21,
+      "decompileP95Ms": 21.48,
+      "decompileMeanMs": 7.96,
+      "allFps": 443.2,
+      "peakMb": 1583
+    },
+    {
+      "binary": "kernelbase.dll",
+      "mb": 4.06,
+      "tool": "borer",
+      "functions": 6046,
+      "readyColdS": 0.174,
+      "readyWarmS": 0.168,
+      "decompileP50Ms": 2.57,
+      "decompileP95Ms": 19.9,
+      "decompileMeanMs": 5.1,
+      "allFps": 6039.6,
+      "peakMb": 98
+    },
+    {
+      "binary": "kernelbase.dll",
+      "mb": 4.06,
+      "tool": "ghidra",
+      "functions": 6309,
+      "readyColdS": 70.627,
+      "readyWarmS": 3.731,
+      "decompileP50Ms": 3.25,
+      "decompileP95Ms": 32.31,
+      "decompileMeanMs": 11.22,
+      "allFps": 138.8,
+      "peakMb": 2366
+    }
+  ]
+}

@@ -1,0 +1,1005 @@
+@import "tailwindcss";
+@import "@borer/brand/theme.css";
+@import "@fontsource/ibm-plex-sans/latin-400.css";
+@import "@fontsource/ibm-plex-sans/latin-500.css";
+@import "@fontsource/ibm-plex-mono/latin-400.css";
+
+@layer base {
+  html {
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    font-variant-ligatures: none;
+    text-rendering: optimizeLegibility;
+    scrollbar-gutter: stable;
+  }
+  code,
+  pre,
+  kbd {
+    font-family: var(--font-mono);
+    font-variant-ligatures: none;
+  }
+  ::selection {
+    background: var(--color-fg);
+    color: var(--color-bg);
+  }
+  :focus-visible {
+    outline: 1px solid var(--color-fg);
+    outline-offset: 2px;
+  }
+}
+
+/* Film grain behind everything, barely there. */
+@layer base {
+  body {
+    isolation: isolate;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: url("../../../packages/brand/assets/grain.png") 0 0 / 256px;
+    image-rendering: pixelated;
+    mix-blend-mode: screen;
+    opacity: 0.05;
+    pointer-events: none;
+  }
+}
+
+/* Light falling from the top left, the way the icon is lit. */
+@utility lit {
+  background: radial-gradient(80% 60% at 15% -10%, var(--color-lit) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* README sections and release notes, rendered to HTML at sync. */
+@utility prose-borer {
+  color: var(--color-soft);
+  line-height: 1.7;
+  & > * + * {
+    margin-top: 1.1em;
+  }
+  & h3 {
+    margin-top: 2.2em;
+    color: var(--color-fg);
+    font-weight: 500;
+    font-size: 1.125rem;
+    scroll-margin-top: 6rem;
+  }
+  & strong {
+    color: var(--color-fg);
+    font-weight: 500;
+  }
+  & a {
+    color: var(--color-fg);
+    text-decoration: underline;
+    text-decoration-color: var(--color-dim);
+    text-underline-offset: 3px;
+  }
+  & a:hover {
+    text-decoration-color: var(--color-fg);
+  }
+  & ul,
+  & ol {
+    padding-left: 1.25em;
+  }
+  & ul {
+    list-style: square;
+  }
+  & ol {
+    list-style: decimal;
+  }
+  & li + li {
+    margin-top: 0.4em;
+  }
+  & li::marker {
+    color: var(--color-mute);
+  }
+  & :not(pre) > code {
+    font-size: 0.875em;
+    color: var(--color-fg);
+    background: var(--color-raised);
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+  }
+  & .code {
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    border-radius: 10px;
+    background: var(--color-raised);
+  }
+  & .code-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 2.25rem;
+    padding: 0 0.5rem 0 1rem;
+    border-bottom: 1px solid var(--color-line);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-mute);
+  }
+  & .copy {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    height: 1.625rem;
+    padding: 0 0.5rem;
+    border-radius: 6px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-mute);
+    cursor: pointer;
+    transition:
+      color 0.15s,
+      background-color 0.15s;
+  }
+  & .copy::before {
+    content: "";
+    width: 13px;
+    height: 13px;
+    background: currentColor;
+    mask: var(--icon-copy) center / contain no-repeat;
+  }
+  & .copy[data-copied]::before {
+    mask-image: var(--icon-check);
+  }
+  & .copy:hover,
+  & .copy[data-copied] {
+    color: var(--color-fg);
+    background: color-mix(in oklab, var(--color-fg) 7%, transparent);
+  }
+  & pre {
+    font-size: 0.875rem;
+    line-height: 1.65;
+    padding: 1rem 1.25rem;
+    overflow-x: auto;
+    background: var(--color-raised);
+  }
+  & table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+  }
+  & th {
+    text-align: left;
+    font-weight: 400;
+    color: var(--color-mute);
+  }
+  & th,
+  & td {
+    padding: 0.6rem 1rem 0.6rem 0;
+    border-bottom: 1px solid var(--color-line);
+    vertical-align: top;
+  }
+  & td + td {
+    white-space: nowrap;
+  }
+  & blockquote {
+    border-left: 1px solid var(--color-dim);
+    padding-left: 1rem;
+  }
+}
+
+/* Code colors: shiki writes var(--code-*). Muted hues that sit on the graphite:
+   blue calls, green strings, peach numbers, lavender keywords, gray comments. */
+:root {
+  --code-foreground: var(--color-soft);
+  --code-background: var(--color-raised);
+  --code-token-constant: #e3ac82;
+  --code-token-string: #a8cc95;
+  --code-token-string-expression: #a8cc95;
+  --code-token-comment: #6c7079;
+  --code-token-keyword: #c6a8e6;
+  --code-token-parameter: #dcc792;
+  --code-token-function: #8cb0f0;
+  --code-token-punctuation: #8d919b;
+  --code-token-link: #8cb0f0;
+  /* Lucide's copy and check, for the copy button's mask. */
+  --icon-copy: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='14' height='14' x='8' y='8' rx='2'/%3E%3Cpath d='M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2'/%3E%3C/svg%3E");
+  --icon-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+}
+
+/* Motion. Everything moves with transform and opacity, so it runs on the
+   compositor; moves start and settle softly, and no loop jumps at its seam. */
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Code panels (ui/panel.tsx): dark, rounded, a hairline edge with a lit top,
+   a deep soft shadow, and the brand grain laid faintly over the fill. */
+/* In the components layer, so utilities (rounded-*-none, border-*-0) can trim
+   a panel that sits flush against its cell's edges. */
+@layer components {
+  .panel {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid color-mix(in oklab, var(--color-fg) 10%, transparent);
+    border-radius: 12px;
+    background: color-mix(in oklab, var(--color-bg) 94%, transparent);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.05),
+      0 24px 60px -12px rgb(0 0 0 / 0.8);
+  }
+  .panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("../../../packages/brand/assets/grain.png") 0 0 / 160px;
+    mix-blend-mode: screen;
+    opacity: 0.1;
+    pointer-events: none;
+  }
+}
+
+/* Terminal lines print in when their cell scrolls into view (only with JS). */
+:root.js .cell .term .line {
+  opacity: 0;
+  transform: translateY(4px);
+}
+:root.js .cell[data-in] .term .line {
+  animation: line-in 0.7s var(--ease-out) forwards;
+}
+@keyframes line-in {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* The hero mark: a soft light behind it. */
+.hero-glow {
+  background: radial-gradient(closest-side, rgb(255 255 255 / 0.07), transparent);
+  pointer-events: none;
+}
+/* The hero mark in code: small mono text along the line, fading in once. */
+.codemark {
+  user-select: none;
+  will-change: transform;
+  animation: fade-in 1.6s var(--ease-out) both;
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+.codeshape-text {
+  font-family: var(--font-mono);
+  font-size: 0.66px;
+  white-space: pre;
+}
+.codemark-text {
+  font-family: var(--font-mono);
+  font-size: 1.02px;
+  letter-spacing: 0.02px;
+  white-space: pre;
+}
+/* The pen that writes the mark in on load (ui/codemark.tsx), and its bright tip. */
+.codemark-draw {
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 0;
+  animation: mark-draw 1.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both;
+}
+.codemark-tip {
+  stroke-dasharray: 0.03 2;
+  opacity: 0;
+  animation: mark-tip 1.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both;
+}
+/* The code under the hover glow (ui/codemark.tsx): the mark's color through a
+   soft spot with no edge, a step heavier so the color reads at this size. */
+.codeshape-lit {
+  mask-image: linear-gradient(transparent, transparent);
+  /* Its own layer: Chrome otherwise repaints a masked layer only in part when the text inside changes. */
+  will-change: transform;
+}
+.codeshape-lit .codeshape-text {
+  font-weight: 700;
+}
+.codemark-glow {
+  filter: drop-shadow(0 0 0.6px rgb(255 255 255 / 0.9));
+}
+@keyframes mark-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes mark-tip {
+  from {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  to {
+    stroke-dashoffset: -1;
+    opacity: 0;
+  }
+}
+
+/* A drawing off screen holds still; ui/iso.tsx marks the ones in view live. */
+.iso-art:not([data-live]) * {
+  animation-play-state: paused;
+}
+
+/* A slow float (ui/iso.tsx `glide`). The hair of rotation keeps Firefox from
+   snapping the translation to whole pixels; without it the drift steps. */
+.iso-bob {
+  animation: bob 6s var(--ease-in-out) infinite;
+  will-change: transform;
+}
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0.02deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(0.02deg);
+  }
+}
+/* The sheen drifts slowly on its own layer; a soft light trails the pointer. */
+.sheen-ground {
+  animation: drift 32s var(--ease-in-out) infinite alternate;
+  will-change: transform;
+}
+@keyframes drift {
+  from {
+    transform: translate3d(-4%, 3%, 0);
+  }
+  to {
+    transform: translate3d(4%, -3%, 0);
+  }
+}
+.sheen-light {
+  background: radial-gradient(closest-side, rgb(255 255 255 / 0.1), transparent);
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity 0.6s var(--ease-out);
+  will-change: transform, opacity;
+}
+.sheen:hover .sheen-light {
+  opacity: 1;
+}
+
+/* Steps light one after another: a lit copy fades over each, on the layers'
+   beat (the `lit` keyframes below); each step's delay and the cycle come inline. */
+/* A step pill as frosted glass over the cell: translucent, blurred, grained. */
+.glass {
+  background-color: color-mix(in oklab, var(--color-fg) 5%, transparent);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+  backdrop-filter: blur(10px) saturate(1.4);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--color-fg) 10%, transparent),
+    0 1px 2px rgb(0 0 0 / 0.25);
+}
+.glass-lit {
+  background-color: color-mix(in oklab, var(--color-fg) 12%, transparent);
+}
+.step-lit {
+  opacity: 0;
+  animation: lit linear infinite;
+  will-change: opacity;
+}
+
+/* A checked line's tick lights once its line has printed. */
+.tick {
+  color: var(--color-fg);
+}
+:root.js .cell .tick {
+  color: color-mix(in oklab, var(--color-fg) 12%, transparent);
+}
+:root.js .cell[data-in] .tick {
+  animation: tick 0.5s var(--ease-out) forwards;
+}
+@keyframes tick {
+  to {
+    color: var(--color-fg);
+  }
+}
+
+/* The hub's wires: a hairline each, and a lit dot gliding along it once in view
+   (ui/feature.tsx moves the dots by transform). */
+.hub-dot {
+  position: absolute;
+  top: -2.5px;
+  left: -2.5px;
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background: var(--color-fg);
+  box-shadow: 0 0 10px 1px rgb(255 255 255 / 0.45);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+.hub-wire {
+  fill: none;
+  stroke: color-mix(in oklab, var(--color-fg) 14%, transparent);
+  stroke-width: 1;
+  transition: stroke 0.3s var(--ease-out);
+}
+.hub-wire.hot {
+  stroke: color-mix(in oklab, var(--color-fg) 60%, transparent);
+}
+
+/* Fades a value in and up into place. */
+@keyframes appear {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Isometric drawings (ui/iso.tsx): hairline edges, faint fills, and motion. */
+.iso :is(polygon, polyline, line, rect) {
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  shape-rendering: geometricPrecision;
+}
+.slab-base {
+  fill: var(--color-bg);
+}
+.slab-t {
+  fill: url(#iso-top);
+  stroke: color-mix(in oklab, var(--color-fg) 30%, transparent);
+  stroke-width: 1.2;
+}
+.slab-l {
+  fill: url(#iso-left);
+}
+.slab-r {
+  fill: url(#iso-right);
+}
+.slab-grain {
+  fill: url(#iso-grain);
+  stroke: none;
+  mix-blend-mode: screen;
+  opacity: 0.5;
+  pointer-events: none;
+}
+.slab-edge {
+  fill: none;
+  stroke: color-mix(in oklab, var(--color-fg) 14%, transparent);
+  stroke-width: 1.2;
+}
+.iso .tex {
+  fill: color-mix(in oklab, var(--color-fg) 30%, transparent);
+}
+.iso-lit .slab-t {
+  fill: url(#iso-top-lit);
+  stroke: color-mix(in oklab, var(--color-fg) 85%, transparent);
+}
+.iso-lit .slab-edge {
+  stroke: color-mix(in oklab, var(--color-fg) 36%, transparent);
+}
+/* The brand grain, faint, over every face. */
+.slab-grain {
+  fill: url(#iso-grain);
+  stroke: none;
+  mix-blend-mode: screen;
+  opacity: 0.5;
+  pointer-events: none;
+}
+.iso-lit .tex {
+  fill: var(--color-fg);
+}
+.iso-lead,
+.iso-seam,
+.iso-post {
+  stroke: color-mix(in oklab, var(--color-fg) 22%, transparent);
+}
+.iso-post {
+  stroke-dasharray: 2 3;
+}
+.iso-label {
+  fill: var(--color-mute);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+.iso-label-on {
+  fill: var(--color-fg);
+}
+/* A label chip as frosted glass: a faint fill, a hairline rim, the brand grain. */
+.iso-chip {
+  fill: color-mix(in oklab, var(--color-fg) 9%, var(--color-bg) 70%);
+  stroke: color-mix(in oklab, var(--color-fg) 26%, transparent);
+  stroke-width: 1;
+}
+.iso-chip-grain {
+  fill: url(#iso-grain);
+  stroke: none;
+  mix-blend-mode: screen;
+  opacity: 0.6;
+  pointer-events: none;
+}
+.iso-chip-text {
+  fill: var(--color-fg);
+  font-size: 10px;
+  letter-spacing: 0.01em;
+}
+.iso-bounds {
+  fill: none;
+  stroke: color-mix(in oklab, var(--color-fg) 28%, transparent);
+  stroke-dasharray: 3 4;
+}
+.iso-reader {
+  fill: color-mix(in oklab, var(--color-fg) 14%, transparent);
+  stroke: color-mix(in oklab, var(--color-fg) 75%, transparent);
+}
+.iso-tag-draft {
+  fill: none;
+  stroke: color-mix(in oklab, var(--color-fg) 55%, transparent);
+  stroke-dasharray: 3 3;
+}
+.iso-tag {
+  fill: color-mix(in oklab, var(--color-fg) 70%, transparent);
+}
+.iso-sheet-face .slab-t {
+  fill: color-mix(in oklab, var(--color-fg) 4%, transparent);
+  stroke-dasharray: 4 3;
+}
+
+/* Drawing motion. Each class sits on one stacked <svg> layer (ui/iso.tsx). */
+.iso-shine {
+  animation: shine 7s var(--ease-in-out) infinite;
+}
+@keyframes shine {
+  0%,
+  30% {
+    transform: translateX(0);
+  }
+  70%,
+  100% {
+    transform: translateX(240px);
+  }
+}
+.iso-shadow {
+  transform-origin: 50% 58%;
+  animation: shadow 6s var(--ease-in-out) infinite;
+  will-change: transform, opacity;
+}
+@keyframes shadow {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.9);
+    opacity: 0.6;
+  }
+}
+
+/* Layers: each rises and lights for a third of the cycle, handing off softly. */
+.iso-lift,
+.iso-lit {
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+}
+.iso-lift {
+  animation-name: lift;
+  will-change: transform;
+}
+.iso-lit {
+  opacity: 0;
+  animation-name: lit;
+  will-change: opacity;
+}
+@keyframes lift {
+  0% {
+    transform: translateY(0) rotate(0.02deg);
+    animation-timing-function: var(--ease-out);
+  }
+  10% {
+    transform: translateY(-8px) rotate(0.02deg);
+  }
+  26% {
+    transform: translateY(-8px) rotate(0.02deg);
+    animation-timing-function: var(--ease-in-out);
+  }
+  40%,
+  100% {
+    transform: translateY(0) rotate(0.02deg);
+  }
+}
+@keyframes lit {
+  0% {
+    opacity: 0;
+    animation-timing-function: var(--ease-out);
+  }
+  8% {
+    opacity: 1;
+  }
+  26% {
+    opacity: 1;
+    animation-timing-function: var(--ease-in-out);
+  }
+  38%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* The reader, the hit and its note move from ui/iso.tsx (computed keyframes);
+   until then they wait hidden. */
+.iso-scan,
+.iso-hit,
+.iso-pop {
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* The overlay: names arrive drafted, then applied, then saved, while the
+   sheet and its tags float together (`.iso-bob`). */
+.iso-draft,
+.iso-apply {
+  opacity: 0;
+  animation-timing-function: var(--ease-in-out);
+  animation-iteration-count: infinite;
+  will-change: opacity;
+}
+.iso-draft {
+  animation-name: draft;
+}
+.iso-apply {
+  animation-name: apply;
+}
+@keyframes draft {
+  0% {
+    opacity: 0;
+  }
+  8%,
+  90% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes apply {
+  0%,
+  33% {
+    opacity: 0;
+  }
+  42%,
+  90% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.iso-save {
+  opacity: 0.35;
+  animation: save var(--ease-in-out) infinite;
+  will-change: opacity;
+}
+@keyframes save {
+  0%,
+  66% {
+    opacity: 0.35;
+  }
+  75%,
+  90% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.35;
+  }
+}
+
+/* The mascot (ui/mascot.tsx): a pixel grub with a drill for a nose. Its box is
+   fixed so it costs no layout shift; ui/mascot-play.ts draws it in and sets
+   `data-move` and `data-blink` on the svg, and these keyframes play them. Every
+   part turns about a point on the 36 by 28 pixel grid. */
+.mascot {
+  width: 108px;
+  height: 84px;
+}
+.bm {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+/* Moving parts turn about points on the grid, not about their own boxes. */
+.bm-body,
+.bm-eyes,
+.bm-arm,
+.bm-mouth,
+.bm-crumbs {
+  transform-box: view-box;
+}
+.bm-skin {
+  fill: var(--color-fg);
+}
+.bm-ring {
+  fill: var(--color-soft);
+}
+.bm-drill {
+  fill: var(--color-soft);
+}
+.bm-thread {
+  fill: var(--color-mute);
+}
+.bm-turn {
+  opacity: 0;
+}
+.bm-eye,
+.bm-mouth {
+  fill: var(--color-bg);
+}
+.bm-ground {
+  fill: var(--color-dim);
+}
+.bm-dirt {
+  fill: var(--color-dim);
+}
+.bm-byte {
+  fill: var(--color-mute);
+  font-family: var(--font-mono);
+  font-size: 4.2px;
+}
+.bm-crumbs {
+  fill: var(--color-mute);
+  opacity: 0;
+}
+.bm-body {
+  transform-origin: 16px 26px;
+}
+.bm-eyes {
+  transform-origin: 16px 13px;
+}
+/* The eyes turn toward the pointer a beat late and glide there, as a gaze does. */
+.bm-look {
+  transition: transform 0.55s var(--ease-in-out) 0.15s;
+}
+.bm-arm {
+  transform-origin: 20px 18.5px;
+  opacity: 0;
+}
+.bm-mouth {
+  transform-origin: 16px 15px;
+}
+.bm[data-blink] .bm-eyes {
+  transform: scaleY(0.15);
+}
+.bm[data-move="wave"] .bm-arm {
+  animation: bm-wave 1.5s var(--ease-in-out);
+}
+.bm[data-move="wave"] .bm-arm {
+  opacity: 1;
+}
+.bm[data-move="wave"] .bm-body {
+  animation: bm-hop 1.5s var(--ease-in-out);
+}
+.bm[data-move="peek"] .bm-body {
+  animation: bm-peek 2s var(--ease-in-out);
+}
+.bm[data-move="burrow"] .bm-body {
+  animation: bm-burrow 2.8s var(--ease-in-out);
+}
+.bm[data-move="burrow"] .bm-turn,
+.bm[data-move="stretch"] .bm-turn {
+  animation: bm-spin 0.16s steps(1) infinite;
+}
+.bm[data-move="stretch"] .bm-body {
+  animation: bm-stretch 1.4s var(--ease-in-out);
+}
+.bm[data-move="nibble"] .bm-body {
+  animation: bm-lean 1.8s var(--ease-in-out);
+}
+.bm[data-move="nibble"] .bm-mouth {
+  animation: bm-chew 0.3s steps(1) 0.5s 3;
+}
+.bm[data-move="nibble"] .bm-crumbs {
+  animation: bm-crumbs 0.7s var(--ease-out) 0.7s;
+}
+.bm[data-move="nibble"] .bm-byte {
+  animation: bm-bite 1.8s steps(1);
+}
+@keyframes bm-wave {
+  0%,
+  100% {
+    transform: rotate(60deg);
+  }
+  15%,
+  45%,
+  75% {
+    transform: rotate(-15deg);
+  }
+  30%,
+  60% {
+    transform: rotate(20deg);
+  }
+}
+@keyframes bm-hop {
+  0%,
+  30%,
+  100% {
+    transform: none;
+  }
+  12% {
+    transform: translateY(-1.5px);
+  }
+}
+@keyframes bm-peek {
+  0%,
+  100% {
+    transform: none;
+  }
+  25%,
+  75% {
+    transform: translateY(10px);
+  }
+}
+@keyframes bm-burrow {
+  0%,
+  100% {
+    transform: none;
+  }
+  8% {
+    transform: translateY(-1px);
+  }
+  30%,
+  68% {
+    transform: translateY(23px);
+  }
+  88% {
+    transform: translateY(-2px);
+  }
+}
+@keyframes bm-spin {
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes bm-stretch {
+  0%,
+  100% {
+    transform: none;
+  }
+  35%,
+  60% {
+    transform: scale(0.92, 1.14);
+  }
+  80% {
+    transform: scale(1.04, 0.96);
+  }
+}
+@keyframes bm-lean {
+  0%,
+  100% {
+    transform: none;
+  }
+  25%,
+  75% {
+    transform: translateY(6px) rotate(22deg);
+  }
+}
+@keyframes bm-chew {
+  50% {
+    transform: scaleY(2);
+  }
+}
+@keyframes bm-crumbs {
+  0% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+}
+@keyframes bm-bite {
+  0%,
+  65% {
+    opacity: 1;
+  }
+  66%,
+  90% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* The hero mark in code: small mono text along the line, fading in once. */
+  .codemark {
+    will-change: transform;
+    animation: appear 1.4s var(--ease-out) both;
+  }
+  .codeshape-text {
+    font-family: var(--font-mono);
+    font-size: 0.66px;
+    white-space: pre;
+  }
+  .codemark-text {
+    font-family: var(--font-mono);
+    font-size: 1.02px;
+    letter-spacing: 0.02px;
+    white-space: pre;
+  }
+  .codemark,
+  .codemark-draw,
+  .codemark-tip {
+    animation: none;
+  }
+  :root.js .cell .term .line {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+  :root.js .cell .tick {
+    color: var(--color-fg);
+    animation: none;
+  }
+  .step-lit,
+  .sheen-ground,
+  .iso,
+  .iso * {
+    animation: none;
+  }
+  .iso-scan,
+  .iso-lit,
+  .iso-draft {
+    opacity: 0;
+  }
+  .iso-hit,
+  .iso-pop,
+  .iso-apply,
+  .iso-save {
+    opacity: 1;
+  }
+  .hub-dot,
+  .sheen-light {
+    display: none;
+  }
+  /* The mascot holds its resting pose. */
+  .bm * {
+    animation: none;
+  }
+}
+
+/* The changelog's kinds of change, each labelled in a code token's color. */
+.prose-borer .change + .change {
+  margin-top: 1.5rem;
+}
+.prose-borer .change ul {
+  margin-top: 0.75rem;
+}
+.change-tag {
+  display: inline-block;
+  border: 1px solid currentColor;
+  border-radius: 0.375rem;
+  padding: 0.125rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.change-added {
+  color: var(--code-token-string);
+}
+.change-improved {
+  color: var(--code-token-function);
+}
+.change-fixed {
+  color: var(--code-token-parameter);
+}
+.change-removed {
+  color: var(--code-token-constant);
+}
+.change-other {
+  color: var(--color-mute);
+}

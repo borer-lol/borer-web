@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"><link rel="stylesheet" href="./stage.css">
+<style>
+.calls { position: absolute; left: 120px; top: 300px; width: 640px; font: 24px/1.5 'IBM Plex Mono', monospace; }
+.call { margin-bottom: 30px; color: var(--brand-mute); white-space: pre-wrap; }
+.call.now { color: var(--brand-fg); }
+.call.now .arg { color: var(--brand-soft); }
+.call.done .tool { color: var(--brand-soft); }
+.resp { position: absolute; left: 800px; right: 100px; top: 300px; }
+.resp pre { font: 22px/1.68 'IBM Plex Mono', monospace; color: var(--brand-soft); }
+.resp pre div { white-space: pre; overflow: hidden; text-overflow: ellipsis; }
+.resp pre div.h { color: var(--brand-mute); }
+</style></head>
+<body>
+<div class="lit"></div>
+<div class="say">Four calls from an agent.<small>Each answer is plain text, capped, and says what it left out.</small></div>
+<div class="calls" id="calls"></div>
+<div class="resp"><pre id="out"></pre></div>
+<div class="where" id="where"></div>
+<div class="grain"></div>
+<div id="fade"></div>
+<script type="module" src="./session.ts"></script>
+</body></html>

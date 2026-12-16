@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"><link rel="stylesheet" href="./stage.css">
+<style>
+.row { position: absolute; left: 120px; right: 120px; }
+.row .who { font: 400 22px 'IBM Plex Sans', sans-serif; color: var(--brand-soft); }
+.row .who b { color: var(--brand-fg); font-weight: 500; }
+.path { position: relative; height: 80px; margin-top: 28px; }
+.node { position: absolute; top: 22px; font: 28px 'IBM Plex Mono', monospace; color: var(--brand-soft); transform: translateX(-50%); white-space: nowrap; }
+.node.on { color: var(--brand-fg); }
+.wire { position: absolute; top: 40px; height: 1px; background: var(--brand-dim); }
+.pk { position: absolute; top: 36px; width: 9px; height: 9px; margin-left: -4px; background: var(--brand-fg); }
+.end { position: absolute; left: 120px; right: 120px; top: 300px; }
+.end table { border-collapse: collapse; font: 400 30px 'IBM Plex Sans', sans-serif; }
+.end td { padding: 14px 64px 14px 0; color: var(--brand-soft); vertical-align: baseline; }
+.end td.b { color: var(--brand-fg); font-weight: 500; font-size: 44px; }
+.end th { text-align: left; font: 400 22px 'IBM Plex Mono', monospace; color: var(--brand-mute); padding: 0 64px 18px 0; }
+.end p { margin-top: 40px; max-width: 1300px; font: 400 22px/1.5 'IBM Plex Sans', sans-serif; color: var(--brand-mute); }
+</style></head>
+<body>
+<div class="lit"></div>
+<div class="say" id="say">Where the work happens.<small>A wrapped tool passes each question along. borer answers it in the same process.</small></div>
+<div class="row" id="ra" style="top:380px"><div class="who"><b>A wrapped tool</b>, 4 hops and 2 runtimes</div><div class="path" id="pa"></div></div>
+<div class="row" id="rb" style="top:640px"><div class="who"><b>borer</b>, 1 process</div><div class="path" id="pb"></div></div>
+<div class="end" id="end"></div>
+<div class="grain"></div>
+<div id="fade"></div>
+<script type="module" src="./direct.ts"></script>
+</body></html>

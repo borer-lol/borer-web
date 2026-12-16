@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="./common.css">
+<style>
+:root { --grain: 256px; }
+#bore { position: absolute; inset: 0; }
+.copy { position: absolute; display: flex; flex-direction: column; }
+.copy > :first-child { margin-bottom: auto; }
+h1 { align-self: stretch; font: 500 var(--h1)/1.13 'IBM Plex Sans', sans-serif; letter-spacing: -0.015em; }
+p { margin-top: calc(var(--p) * 1.1); font: 400 var(--p)/1.45 'IBM Plex Sans', sans-serif; color: var(--brand-soft); }
+.url { margin-top: calc(var(--p) * 1.8); font: 400 calc(var(--p) * 0.78) 'IBM Plex Mono', monospace; color: var(--brand-mute); }
+.ln { display: block; white-space: nowrap; }
+</style></head>
+<body>
+<div class="lit"></div>
+<div id="bore"></div>
+<div class="copy" id="copy"></div>
+<div class="grain"></div>
+<script type="module" src="./card.ts"></script>
+</body></html>

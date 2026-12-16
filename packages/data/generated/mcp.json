@@ -1,0 +1,1929 @@
+{
+  "server": {
+    "name": "borer",
+    "version": "0.2.11"
+  },
+  "tools": [
+    {
+      "name": "annotations",
+      "description": "List the names, findings and open questions (comments opening with ?) added this session, paged. Use it to resume work; not for binary symbols (use symbols) or user types (use types).",
+      "params": [
+        {
+          "name": "count_only",
+          "description": "Header only (default false).",
+          "type": "boolean",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "filter",
+          "description": "Case-insensitive substring of a row (address, kind or text).",
+          "type": "string",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "limit",
+          "description": "Max rows (default 200, max 1000).",
+          "type": "integer",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "offset",
+          "description": "Rows to skip first (paging).",
+          "type": "integer",
+          "values": [],
+          "required": false
+        }
+      ],
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "binary_info",
+      "description": "Summarize the loaded program: format, arch, entry, sections with entropy, imports, exports. load_binary already returns it; for protection and where to start, query borer://triage. Fails if nothing is loaded.",
+      "params": [],
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "callgraph",
+      "description": "Draw a function's call graph as mermaid: callees, or callers with callers=true; imports are leaves and a %% line counts nodes cut by max_nodes. Not for one path (use reaches) or a caller list (use xrefs).",
+      "params": [
+        {
+          "name": "address",
+          "description": "Root function entry address.",
+          "type": "string",
+          "values": [],
+          "required": true
+        },
+        {
+          "name": "callers",
+          "description": "What reaches it instead of what it calls.",
+          "type": "boolean",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "max_nodes",
+          "description": "Maximum graph nodes (default 30, max 100).",
+          "type": "integer",
+          "values": [],
+          "required": false
+        }
+      ],
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "cfg",
+      "description": "Draw a function's control-flow graph as mermaid: blocks and successor edges, 300 blocks a page, a %% line when cut. Not for reading logic (use decompile) or a block table (use function).",
+      "params": [
+        {
+          "name": "address",
+          "description": "Function entry or any address inside it.",
+          "type": "string",
+          "values": [],
+          "required": true
+        },
+        {
+          "name": "offset",
+          "description": "Blocks to skip, 300 a page.",
+          "type": "integer",
+          "values": [],
+          "required": false
+        }
+      ],
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "class_layout",
+      "description": "Infer a C++ class's fields, methods and vftable from how its methods use the object: offset, width, reads, writes. Use it on an unknown class; for a known layout use set_type. apply=Name saves it as a struct (dry run until dry_run=false).",
+      "params": [
+        {
+          "name": "apply",
+          "description": "Struct name to define the layout as.",
+          "type": "string",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "class",
+          "description": "Class name or a method address.",
+          "type": "string",
+          "values": [],
+          "required": true
+        },
+        {
+          "name": "dry_run",
+          "description": "Preview only; false applies.",
+          "type": "boolean",
+          "values": [],
+          "required": false
+        }
+      ],
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "decompile",
+      "description": "Decompile one function to pseudo-C. Locals are local_N/arg_N (local_N is N hex bytes below the frame base: on x86 one word below the entry sp, so rbp-N where the prologue pushes rbp and sets it there; on arm the entry sp; higher N, lower address; local_mN is N bytes above the frame base); /* asm */ marks unmodeled code. Line 2 says what was checked, `// warn:` what is wrong. Not for a first look (use function_summary).",
+      "params": [
+        {
+          "name": "address",
+          "description": "Function entry or any address inside it.",
+          "type": "string",
+          "values": [],
+          "required": true
+        },
+        {
+          "name": "detail",
+          "description": "`skeleton` for flow and calls only; `full` or absent for all of it.",
+          "type": "string",
+          "values": [
+            {
+              "value": "full",
+              "description": "The whole function."
+            },
+            {
+              "value": "skeleton",
+              "description": "The flow and the calls only."
+            }
+          ],
+          "required": false
+        },
+        {
+          "name": "filter",
+          "description": "Keep only lines containing this text, case-insensitively.",
+          "type": "string",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "limit",
+          "description": "Return at most this many lines (default 300; more than the text has for all).",
+          "type": "integer",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "offset",
+          "description": "Skip this many lines of the answer.",
+          "type": "integer",
+          "values": [],
+          "required": false
+        }
+      ],
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "decompile_batch",
+      "description": "Decompile many functions matching a name filter, in parallel, 6000 chars each and 40000 in all; out=<file.c> writes all uncapped to a file under the output root, kept unless overwrite=true. For one use decompile.",
+      "params": [
+        {
+          "name": "filter",
+          "description": "Case-insensitive filter on function name or entry hex.",
+          "type": "string",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "library",
+          "description": "With out: also write library functions (default false).",
+          "type": "boolean",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "max_functions",
+          "description": "Maximum functions to decompile (default 10, max 50).",
+          "type": "integer",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "out",
+          "description": "A file under the output root, not with filter or a max: .c every function (over 4096 blocks: cut); .h, .ct, .rcnet the mod SDK as C++ header, Cheat Engine table, ReClass.NET.",
+          "type": "string",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "overwrite",
+          "description": "With out: replace an existing file (default false).",
+          "type": "boolean",
+          "values": [],
+          "required": false
+        }
+      ],
+      "readOnly": false,
+      "destructive": true
+    },
+    {
+      "name": "disassemble",
+      "description": "Disassemble count instructions from any address as `va text` rows. Use it for a few instructions or code outside functions; for a whole function use disassemble_function. Fails if unmapped.",
+      "params": [
+        {
+          "name": "address",
+          "description": "Address or a function/symbol name.",
+          "type": "string",
+          "values": [],
+          "required": true
+        },
+        {
+          "name": "bytes",
+          "description": "Add the raw-bytes column (default false).",
+          "type": "boolean",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "count",
+          "description": "Max instructions (default 32, max 256).",
+          "type": "integer",
+          "values": [],
+          "required": false
+        }
+      ],
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "disassemble_function",
+      "description": "Disassemble a whole function by blocks, with `L_<addr>:` labels and named call targets, CIL for .NET. Use it when exact instructions matter; for C use decompile, for a few instructions disassemble.",
+      "params": [
+        {
+          "name": "address",
+          "description": "Entry, any address inside it, or a name.",
+          "type": "string",
+          "values": [],
+          "required": true
+        },
+        {
+          "name": "bytes",
+          "description": "Add the raw-bytes column (default false).",
+          "type": "boolean",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "max_instrs",
+          "description": "Maximum instructions to return (default 400, max 2000).",
+          "type": "integer",
+          "values": [],
+          "required": false
+        }
+      ],
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "entropy",
+      "description": "Find packed, compressed or encrypted data: chunks at or above threshold bits/byte, as `off va len entropy` rows, at most 200, paged. To name the packer query borer://protection instead.",
+      "params": [
+        {
+          "name": "limit",
+          "description": "Most regions listed (default 200, max 200).",
+          "type": "integer",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "offset",
+          "description": "Regions to skip first (paging).",
+          "type": "integer",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "threshold",
+          "description": "Minimum bits per byte to report (default 7.2, max 8.0).",
+          "type": "number",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "window",
+          "description": "Window size in bytes (default 1024, minimum 64).",
+          "type": "integer",
+          "values": [],
+          "required": false
+        }
+      ],
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "fetch_pdb",
+      "description": "Download the loaded PE's missing PDB over https into the cache, kept only if its GUID and age match. Use it when load_binary reports no PDB; dry run until dry_run=false, then load_binary again.",
+      "params": [
+        {
+          "name": "dry_run",
+          "description": "Preview only (default true); false fetches from `BORER_SYMBOL_SERVER` or Microsoft's.",
+          "type": "boolean",
+          "values": [],
+          "required": false
+        }
+      ],
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "find_crypto_constants",
+      "description": "Find crypto constants and tables (AES, SHA, MD5, CRC-32, ChaCha, Blowfish, FNV, Base64) and hashed API names as `va section algorithm` rows, paged. Use it to locate crypto code, then xrefs a hit; not for strings (use strings).",
+      "params": [
+        {
+          "name": "limit",
+          "description": "Max rows (default 200, max 500).",
+          "type": "integer",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "offset",
+          "description": "Rows to skip (paging).",
+          "type": "integer",
+          "values": [],
+          "required": false
+        }
+      ],
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "find_function_by_string",
+      "description": "Find the functions whose strings contain a text, case-insensitively: a numbered string legend, then `entry name: 1 2` rows, paged. Not for one function's strings (use function_strings).",
+      "params": [
+        {
+          "name": "filter",
+          "description": "Case-insensitive substring of the referenced string.",
+          "type": "string",
+          "values": [],
+          "required": true
+        },
+        {
+          "name": "limit",
+          "description": "Max rows and legend strings (default 50, max 300).",
+          "type": "integer",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "offset",
+          "description": "Function rows to skip first (paging).",
+          "type": "integer",
+          "values": [],
+          "required": false
+        }
+      ],
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "function",
+      "description": "Show one function's raw facts: range, counts, callers, callees and block table (`start size term successors`), 300 blocks a page. Not for a readable triage (use function_summary).",
+      "params": [
+        {
+          "name": "address",
+          "description": "Entry, any address inside it, or a name.",
+          "type": "string",
+          "values": [],
+          "required": true
+        },
+        {
+          "name": "offset",
+          "description": "Blocks to skip first (300 a page).",
+          "type": "integer",
+          "values": [],
+          "required": false
+        }
+      ],
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "function_strings",
+      "description": "List the string literals one function references as `site string_va text` rows, at most 100. Not for finding a text's functions (use find_function_by_string).",
+      "params": [
+        {
+          "name": "address",
+          "description": "Entry, any address inside it, or a name.",
+          "type": "string",
+          "values": [],
+          "required": true
+        }
+      ],
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "function_summary",
+      "description": "Triage one function in one call: shape, loops, jump tables, callers, callees, strings and data, then `# next:` lines. Use it before decompile; for the raw block table use function.",
+      "params": [
+        {
+          "name": "address",
+          "description": "Entry, any address inside it, or a name.",
+          "type": "string",
+          "values": [],
+          "required": true
+        }
+      ],
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "functions",
+      "description": "List discovered functions as `entry size blocks instrs callers callees src name` rows, paged; filter on name or entry hex, sort=size for the largest. Not for imports (use symbols).",
+      "params": [
+        {
+          "name": "count_only",
+          "description": "Header only (default false).",
+          "type": "boolean",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "filter",
+          "description": "Case-insensitive filter on name or entry hex; `thunk` or `funclet` lists what is otherwise left out.",
+          "type": "string",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "limit",
+          "description": "Max rows (default 50, max 300).",
+          "type": "integer",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "offset",
+          "description": "Matches to skip (paging).",
+          "type": "integer",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "sort",
+          "description": "`address` (default) or `size` for the largest first.",
+          "type": "string",
+          "values": [
+            {
+              "value": "address",
+              "description": "By entry address."
+            },
+            {
+              "value": "size",
+              "description": "By size, the largest first."
+            }
+          ],
+          "required": false
+        }
+      ],
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "hexdump",
+      "description": "Hexdump raw bytes at an address as `address hex |ascii|` rows; a range past mapped bytes shows what is there. Not for typed values (use read), text (use strings) or a live process (live_read).",
+      "params": [
+        {
+          "name": "address",
+          "description": "Address (0x-hex or decimal), a name, or `off:<n>` for a file offset.",
+          "type": "string",
+          "values": [],
+          "required": true
+        },
+        {
+          "name": "length",
+          "description": "Number of bytes (default 64, max 4096).",
+          "type": "integer",
+          "values": [],
+          "required": false
+        }
+      ],
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "live_attach",
+      "description": "Attach read-only to a process (name or pid) running the loaded binary (any with BORER_LIVE_ANY=1); live tools then take static addresses. Windows only.",
+      "params": [
+        {
+          "name": "process",
+          "description": "Executable name or pid.",
+          "type": "string",
+          "values": [],
+          "required": true
+        }
+      ],
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "live_detach",
+      "description": "Detach from the attached process, dropping its watches and scan sets.",
+      "params": [],
+      "readOnly": false,
+      "destructive": true
+    },
+    {
+      "name": "live_instances",
+      "description": "Find a class's objects in the attached process by its vtable, paged.",
+      "params": [
+        {
+          "name": "class",
+          "description": "Class name.",
+          "type": "string",
+          "values": [],
+          "required": true
+        },
+        {
+          "name": "count_only",
+          "description": "Header line only.",
+          "type": "boolean",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "limit",
+          "description": "Max instances (default 64, max 512).",
+          "type": "integer",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "offset",
+          "description": "Instances to skip.",
+          "type": "integer",
+          "values": [],
+          "required": false
+        }
+      ],
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "live_modules",
+      "description": "List the attached process's modules (base, size, name), paged.",
+      "params": [
+        {
+          "name": "count_only",
+          "description": "Header line only.",
+          "type": "boolean",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "filter",
+          "description": "Substring of name or path.",
+          "type": "string",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "limit",
+          "description": "Max rows (default 50, max 500).",
+          "type": "integer",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "offset",
+          "description": "Rows to skip.",
+          "type": "integer",
+          "values": [],
+          "required": false
+        }
+      ],
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "live_object",
+      "description": "Read an object in the attached process as its class: fields named and typed, pointers resolved.",
+      "params": [
+        {
+          "name": "address",
+          "description": "Address or name.",
+          "type": "string",
+          "values": [],
+          "required": true
+        },
+        {
+          "name": "class",
+          "description": "Default: by its vtable.",
+          "type": "string",
+          "values": [],
+          "required": false
+        }
+      ],
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "live_read",
+      "description": "Read typed values from the attached process; pointers say what they point at.",
+      "params": [
+        {
+          "name": "address",
+          "description": "Address or name; `live:0x..` is not rebased.",
+          "type": "string",
+          "values": [],
+          "required": true
+        },
+        {
+          "name": "count",
+          "description": "Values (default 1, max 256).",
+          "type": "integer",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "kind",
+          "description": "Default u64.",
+          "type": "string",
+          "values": [
+            {
+              "value": "u8",
+              "description": ""
+            },
+            {
+              "value": "u16",
+              "description": ""
+            },
+            {
+              "value": "u32",
+              "description": ""
+            },
+            {
+              "value": "u64",
+              "description": ""
+            },
+            {
+              "value": "i8",
+              "description": ""
+            },
+            {
+              "value": "i16",
+              "description": ""
+            },
+            {
+              "value": "i32",
+              "description": ""
+            },
+            {
+              "value": "i64",
+              "description": ""
+            },
+            {
+              "value": "f32",
+              "description": ""
+            },
+            {
+              "value": "f64",
+              "description": ""
+            },
+            {
+              "value": "ptr",
+              "description": ""
+            },
+            {
+              "value": "cstr",
+              "description": ""
+            },
+            {
+              "value": "wstr",
+              "description": ""
+            }
+          ],
+          "required": false
+        }
+      ],
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "live_scan",
+      "description": "Find addresses in the attached process holding a value. First scan: value, kind, scope; hits kept as set `name` (8 sets). Next scan: name + compare re-reads them; name alone pages them. compare=path: pointer chains [[module+off]+o1]+o2 to the address in value.",
+      "params": [
+        {
+          "name": "compare",
+          "description": "Narrow set `name`.",
+          "type": "string",
+          "values": [
+            {
+              "value": "changed",
+              "description": ""
+            },
+            {
+              "value": "unchanged",
+              "description": ""
+            },
+            {
+              "value": "increased",
+              "description": ""
+            },
+            {
+              "value": "decreased",
+              "description": ""
+            },
+            {
+              "value": "equal",
+              "description": ""
+            },
+            {
+              "value": "path",
+              "description": ""
+            }
+          ],
+          "required": false
+        },
+        {
+          "name": "count_only",
+          "description": "Header line only.",
+          "type": "boolean",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "kind",
+          "description": "Default u32; bytes: hex, ?? wildcard.",
+          "type": "string",
+          "values": [
+            {
+              "value": "u8",
+              "description": ""
+            },
+            {
+              "value": "u16",
+              "description": ""
+            },
+            {
+              "value": "u32",
+              "description": ""
+            },
+            {
+              "value": "u64",
+              "description": ""
+            },
+            {
+              "value": "i8",
+              "description": ""
+            },
+            {
+              "value": "i16",
+              "description": ""
+            },
+            {
+              "value": "i32",
+              "description": ""
+            },
+            {
+              "value": "i64",
+              "description": ""
+            },
+            {
+              "value": "f32",
+              "description": ""
+            },
+            {
+              "value": "f64",
+              "description": ""
+            },
+            {
+              "value": "string",
+              "description": ""
+            },
+            {
+              "value": "wstring",
+              "description": ""
+            },
+            {
+              "value": "bytes",
+              "description": ""
+            }
+          ],
+          "required": false
+        },
+        {
+          "name": "limit",
+          "description": "Max rows (default 50, max 500; path 20, 200).",
+          "type": "integer",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "module",
+          "description": "For scope=module or compare=path.",
+          "type": "string",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "name",
+          "description": "Result set name.",
+          "type": "string",
+          "values": [],
+          "required": true
+        },
+        {
+          "name": "offset",
+          "description": "Hits to skip.",
+          "type": "integer",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "scope",
+          "description": "Default all.",
+          "type": "string",
+          "values": [
+            {
+              "value": "all",
+              "description": ""
+            },
+            {
+              "value": "main",
+              "description": ""
+            },
+            {
+              "value": "module",
+              "description": ""
+            },
+            {
+              "value": "heap",
+              "description": ""
+            }
+          ],
+          "required": false
+        },
+        {
+          "name": "tolerance",
+          "description": "Float range (default: half the last digit).",
+          "type": "number",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "value",
+          "description": "compare=equal: the new value; path: address[,depth=1..6][,max_offset=n].",
+          "type": "string",
+          "values": [],
+          "required": false
+        }
+      ],
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "live_watch",
+      "description": "With address, snapshot attached-process memory as name; without, show what changed since, fields named.",
+      "params": [
+        {
+          "name": "address",
+          "description": "Start a watch here; omit to diff.",
+          "type": "string",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "class",
+          "description": "Default: by its vtable.",
+          "type": "string",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "length",
+          "description": "Bytes (default: class size or 256; max 65536).",
+          "type": "integer",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "name",
+          "description": "Watch name.",
+          "type": "string",
+          "values": [],
+          "required": true
+        }
+      ],
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "load_binary",
+      "description": "Load a PE, ELF or Mach-O file (or raw bytes with arch) as the program all tools read, returning its summary. Clears the session's names: save_project first. A refused load changes nothing.",
+      "params": [
+        {
+          "name": "arch",
+          "description": "Raw code or a dump: map its bytes as this arch.",
+          "type": "string",
+          "values": [
+            {
+              "value": "x86",
+              "description": ""
+            },
+            {
+              "value": "x64",
+              "description": ""
+            },
+            {
+              "value": "arm64",
+              "description": ""
+            }
+          ],
+          "required": false
+        },
+        {
+          "name": "base",
+          "description": "With arch: the file's address (default 0).",
+          "type": "string",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "entry",
+          "description": "With arch: entry address (default first executable byte).",
+          "type": "string",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "entry_file_offset",
+          "description": "File offset to use as the entry instead of the header's.",
+          "type": "integer",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "path",
+          "description": "Absolute path to the file.",
+          "type": "string",
+          "values": [],
+          "required": true
+        },
+        {
+          "name": "pdb",
+          "description": "Apply the companion PDB the debug record names (default true).",
+          "type": "boolean",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "regions",
+          "description": "With arch, not base: VA@OFF:LEN[:rwx],... (max 256).",
+          "type": "string",
+          "values": [],
+          "required": false
+        }
+      ],
+      "readOnly": false,
+      "destructive": true
+    },
+    {
+      "name": "load_project",
+      "description": "Replace the session's names, comments and types with a saved .json project. Another binary's project (by SHA-256) is refused unless force=true; for a rebuild use borer://carry.",
+      "params": [
+        {
+          "name": "force",
+          "description": "Load a project saved for another binary anyway (default false).",
+          "type": "boolean",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "path",
+          "description": "Project JSON path.",
+          "type": "string",
+          "values": [],
+          "required": true
+        }
+      ],
+      "readOnly": false,
+      "destructive": true
+    },
+    {
+      "name": "query",
+      "description": "Read a borer:// resource (triage, taint, emulate, solve, grep...) for hosts without MCP resources; same answer as resources/read. Use it for analyses no tool has; borer://help lists them, !offset=N!limit=N pages.",
+      "params": [
+        {
+          "name": "uri",
+          "description": "A borer:// resource URI.",
+          "type": "string",
+          "values": [],
+          "required": true
+        }
+      ],
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "reaches",
+      "description": "Find the shortest call chain from one function to another or to an import, or say none exists within depth. Not for the whole neighbourhood (use callgraph) or direct callers (use xrefs).",
+      "params": [
+        {
+          "name": "depth",
+          "description": "Longest chain to follow (default 24, max 64).",
+          "type": "integer",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "from",
+          "description": "Function the call chain starts at.",
+          "type": "string",
+          "values": [],
+          "required": true
+        },
+        {
+          "name": "to",
+          "description": "Target function, or an import by name or slot.",
+          "type": "string",
+          "values": [],
+          "required": true
+        }
+      ],
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "read",
+      "description": "Read typed values (kind) as `va value` rows, or a user type (type) one row per field, pointers named; stops at the first unmapped byte. Not for raw bytes (use hexdump) or a live process (live_read).",
+      "params": [
+        {
+          "name": "address",
+          "description": "Address (0x-hex or decimal), a name, or `off:<n>` for a file offset.",
+          "type": "string",
+          "values": [],
+          "required": true
+        },
+        {
+          "name": "count",
+          "description": "Values to read (default 1, max 256).",
+          "type": "integer",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "kind",
+          "description": "What to decode the bytes as (default u64).",
+          "type": "string",
+          "values": [
+            {
+              "value": "u8",
+              "description": ""
+            },
+            {
+              "value": "u16",
+              "description": ""
+            },
+            {
+              "value": "u32",
+              "description": ""
+            },
+            {
+              "value": "u64",
+              "description": ""
+            },
+            {
+              "value": "i8",
+              "description": ""
+            },
+            {
+              "value": "i16",
+              "description": ""
+            },
+            {
+              "value": "i32",
+              "description": ""
+            },
+            {
+              "value": "i64",
+              "description": ""
+            },
+            {
+              "value": "f32",
+              "description": ""
+            },
+            {
+              "value": "f64",
+              "description": ""
+            },
+            {
+              "value": "ptr",
+              "description": ""
+            },
+            {
+              "value": "cstr",
+              "description": ""
+            },
+            {
+              "value": "wstr",
+              "description": ""
+            }
+          ],
+          "required": false
+        },
+        {
+          "name": "type",
+          "description": "A user type instead of kind: `Rec`, `Rec[4]`, `char[16]`.",
+          "type": "string",
+          "values": [],
+          "required": false
+        }
+      ],
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "reload",
+      "description": "Restart the borer server on its rebuilt binary, keeping the session, the loaded file and its annotations. Use it after rebuilding borer instead of restarting the client; live attaches end.",
+      "params": [],
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "save_project",
+      "description": "Save the session's names, comments and types to a .json project under the output root, keyed by SHA-256. Restore with load_project; an existing file is kept unless overwrite=true.",
+      "params": [
+        {
+          "name": "overwrite",
+          "description": "Replace an existing file (default false).",
+          "type": "boolean",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "path",
+          "description": "Output `.json` path, relative to the output root or absolute under it.",
+          "type": "string",
+          "values": [],
+          "required": true
+        }
+      ],
+      "readOnly": false,
+      "destructive": true
+    },
+    {
+      "name": "script",
+      "description": "Run a sandboxed Rhai script on a snapshot of the program: query(uri) and rows(uri) read any resource. Use it when no single tool answers. Proposed names apply only with dry_run=false; a failed script applies nothing.",
+      "params": [
+        {
+          "name": "code",
+          "description": "Rhai source.",
+          "type": "string",
+          "values": [],
+          "required": true
+        },
+        {
+          "name": "dry_run",
+          "description": "Preview only (default true); false applies.",
+          "type": "boolean",
+          "values": [],
+          "required": false
+        }
+      ],
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "search",
+      "description": "Search every byte of the file for a hex pattern with ?? wildcards, or text with kind=text, as `function: va ...` rows, paged. Not for listing strings (use strings).",
+      "params": [
+        {
+          "name": "count_only",
+          "description": "Header only (default false).",
+          "type": "boolean",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "kind",
+          "description": "What the query is (default bytes).",
+          "type": "string",
+          "values": [
+            {
+              "value": "bytes",
+              "description": ""
+            },
+            {
+              "value": "text",
+              "description": ""
+            }
+          ],
+          "required": false
+        },
+        {
+          "name": "limit",
+          "description": "Max hits (default 200, max 500).",
+          "type": "integer",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "offset",
+          "description": "Hits to skip (default 0).",
+          "type": "integer",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "query",
+          "description": "Hex bytes with ?? wildcards (kind=bytes) or a literal substring (kind=text).",
+          "type": "string",
+          "values": [],
+          "required": true
+        }
+      ],
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "set_comment",
+      "description": "Comment an address in the session overlay, never the binary; a comment opening with ? is an open question. To name it use set_name. Dry run until dry_run=false; save_project keeps it.",
+      "params": [
+        {
+          "name": "address",
+          "description": "Address the comment attaches to.",
+          "type": "string",
+          "values": [],
+          "required": true
+        },
+        {
+          "name": "comment",
+          "description": "Comment text.",
+          "type": "string",
+          "values": [],
+          "required": true
+        },
+        {
+          "name": "dry_run",
+          "description": "Preview only (default true); false applies.",
+          "type": "boolean",
+          "values": [],
+          "required": false
+        }
+      ],
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "set_name",
+      "description": "Name a function or data global in the session overlay, never the binary; names=[addr=name,...] renames many, checked first. A taken name needs force=true. Dry run until dry_run=false.",
+      "params": [
+        {
+          "name": "address",
+          "description": "Function entry, any address inside it, or a data address.",
+          "type": "string",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "dry_run",
+          "description": "Preview only (default true); false applies.",
+          "type": "boolean",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "force",
+          "description": "Take a name another address holds (default false).",
+          "type": "boolean",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "name",
+          "description": "New name, an identifier (C++ `::<>~`, `@$?.` kept).",
+          "type": "string",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "names",
+          "description": "Many at once instead: `address=name` each (max 500).",
+          "type": "array",
+          "values": [],
+          "required": false
+        }
+      ],
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "set_type",
+      "description": "Define a struct, enum or typedef, or apply a type at an address so decompile names its fields; at a function, type sets the prototype. To infer a class use class_layout. Checked first; dry run until dry_run=false.",
+      "params": [
+        {
+          "name": "address",
+          "description": "Data global to type, or a function for a prototype or `var`.",
+          "type": "string",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "dry_run",
+          "description": "Preview only; false applies.",
+          "type": "boolean",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "fields",
+          "description": "Struct fields, each `offset:name:type` (`0x1c:mp:u32`).",
+          "type": "array",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "name",
+          "description": "Struct, enum or typedef to define, or `var`'s new name.",
+          "type": "string",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "size",
+          "description": "Size past the last field, or an enum's width (4 or 8).",
+          "type": "integer",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "type",
+          "description": "Type to apply or typedef (`Player *`), a prototype, or alone C declarations.",
+          "type": "string",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "values",
+          "description": "Enum values, each `name:value` (`Run:1`).",
+          "type": "array",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "var",
+          "description": "Function variable to name/type (`a1`, `local_58`).",
+          "type": "string",
+          "values": [],
+          "required": false
+        }
+      ],
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "strings",
+      "description": "List printable ASCII and UTF-16LE strings as `va len enc text` rows, paged, skipping bytes of code. Not for the code using one (use find_function_by_string).",
+      "params": [
+        {
+          "name": "count_only",
+          "description": "Header only (default false).",
+          "type": "boolean",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "encoding",
+          "description": "Which strings to scan for (default both).",
+          "type": "string",
+          "values": [
+            {
+              "value": "ascii",
+              "description": ""
+            },
+            {
+              "value": "utf16",
+              "description": ""
+            },
+            {
+              "value": "both",
+              "description": ""
+            }
+          ],
+          "required": false
+        },
+        {
+          "name": "filter",
+          "description": "Case-insensitive substring filter.",
+          "type": "string",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "limit",
+          "description": "Max rows (default 200, max 500).",
+          "type": "integer",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "min_length",
+          "description": "Minimum length (default 5, min 4).",
+          "type": "integer",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "offset",
+          "description": "Matches to skip (paging).",
+          "type": "integer",
+          "values": [],
+          "required": false
+        }
+      ],
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "symbols",
+      "description": "List imports, exports, forwards, locals and data as demangled `kind addr name` rows by module, paged. Not for discovered code (use functions) or call sites (use xrefs).",
+      "params": [
+        {
+          "name": "count_only",
+          "description": "Header only (default false).",
+          "type": "boolean",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "filter",
+          "description": "Case-insensitive substring of the raw (module included) or demangled name.",
+          "type": "string",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "kind",
+          "description": "One kind of symbol only (default every kind); drops the kind column.",
+          "type": "string",
+          "values": [
+            {
+              "value": "import",
+              "description": ""
+            },
+            {
+              "value": "export",
+              "description": ""
+            },
+            {
+              "value": "local",
+              "description": ""
+            },
+            {
+              "value": "forward",
+              "description": ""
+            },
+            {
+              "value": "data",
+              "description": ""
+            }
+          ],
+          "required": false
+        },
+        {
+          "name": "limit",
+          "description": "Max rows (default 50, max 1000).",
+          "type": "integer",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "offset",
+          "description": "Matches to skip (paging).",
+          "type": "integer",
+          "values": [],
+          "required": false
+        }
+      ],
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "types",
+      "description": "List user-defined types and where each is applied, paged. Not for defining one (use set_type) or names and comments (use annotations).",
+      "params": [
+        {
+          "name": "count_only",
+          "description": "Header only (default false).",
+          "type": "boolean",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "filter",
+          "description": "Substring filter on name or applied address.",
+          "type": "string",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "limit",
+          "description": "Max rows (default 50, max 500).",
+          "type": "integer",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "offset",
+          "description": "Rows to skip first (paging).",
+          "type": "integer",
+          "values": [],
+          "required": false
+        }
+      ],
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "xrefs",
+      "description": "List references to an address or name, one row per function, paged; an import lists calls through its slot, `Class+0x24` who touches that field. Not for call paths (use reaches).",
+      "params": [
+        {
+          "name": "address",
+          "description": "Address or name (function, import, overlay name), or Class+offset.",
+          "type": "string",
+          "values": [],
+          "required": true
+        },
+        {
+          "name": "count_only",
+          "description": "Header only (default false).",
+          "type": "boolean",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "limit",
+          "description": "Max groups (default 60, max 500).",
+          "type": "integer",
+          "values": [],
+          "required": false
+        },
+        {
+          "name": "offset",
+          "description": "Groups to skip first (paging).",
+          "type": "integer",
+          "values": [],
+          "required": false
+        }
+      ],
+      "readOnly": true,
+      "destructive": false
+    }
+  ],
+  "resources": [
+    {
+      "name": "help",
+      "uri": "borer://help/{name}",
+      "description": "How to read one resource: its URI, what it answers and, for a template, an example built from the loaded binary"
+    },
+    {
+      "name": "session",
+      "uri": "borer://session/evidence/{id}",
+      "description": "The answer its `# evidence:` line names, kept as it was sent; every answer carries one as its last line (a mermaid graph: `%% evidence:`), the id <n>-<8 hex digits>, and this returns the text behind it or says it was let go past the 256 the session keeps"
+    },
+    {
+      "name": "playbook",
+      "uri": "borer://playbook/{name}",
+      "description": "A prompt's text, for an agent whose host offers prompts only to its user: triage, protocol, find_check/<what is validated> or explain_function/<function>"
+    },
+    {
+      "name": "stackstrings",
+      "uri": "borer://stackstrings/{filter}",
+      "description": "Stack strings whose text contains the filter"
+    },
+    {
+      "name": "flat",
+      "uri": "borer://flat/{address}",
+      "description": "Cases of one flattening dispatcher, in table order, each with where it ends. The table order is not the order they run"
+    },
+    {
+      "name": "solve",
+      "uri": "borer://solve/{spec}",
+      "description": "Find an argument value that makes a check answer differently: spec is <address>[,aN] (the decompiler's aN, a1 by default). Every constant the function compares against is tried and the answers grouped, so a value standing apart is the one it wants, with the comparison it came from"
+    },
+    {
+      "name": "partial",
+      "uri": "borer://partial/{address}",
+      "description": "A counted loop comparing a few bits of a product to a byte table: the iterations, the bit window, the table and the loop-invariant multiplicand. That shape is a hidden-number problem, solved by lattice reduction and not by more samples"
+    },
+    {
+      "name": "sig",
+      "uri": "borer://sig/{address}",
+      "description": "The shortest byte signature that matches the code at a function or address exactly once, the bytes that move between builds (RIP-relative displacements, absolute addresses, branch offsets) wildcarded: the pattern, a C string with its mask, and whether it is unique"
+    },
+    {
+      "name": "yara",
+      "uri": "borer://yara/{functions}",
+      "description": "A YARA rule that finds the functions again: each one's unique byte signature and the strings it references, under the file's magic; functions are names or entries, comma-separated. The rule ends at its closing brace: save it up to there, since borer's own note lines follow, or use the CLI's borer yara, which writes it alone"
+    },
+    {
+      "name": "names",
+      "uri": "borer://names/{tool}",
+      "description": "borer's names and comments for another tool to apply: tool is ida (an IDAPython script), ghidra (a Ghidra Python script), binja (a Binary Ninja script) or x64dbg (a database to load); a PE's scripts rebase to the tool's image base. An x64dbg database ends at its closing brace: save it up to there, since borer's own note lines follow, or use the CLI's borer names, which writes the file alone"
+    },
+    {
+      "name": "addr",
+      "uri": "borer://addr/{place}",
+      "description": "One place as virtual address, relative address, file offset, section and function: place is a virtual address, rva:<n> or off:<n>"
+    },
+    {
+      "name": "encoded",
+      "uri": "borer://encoded/{filter}",
+      "description": "Encoded strings whose decoded value contains {filter}"
+    },
+    {
+      "name": "why",
+      "uri": "borer://why/{address}",
+      "description": "What is at an address and how borer knows: where its name came from (the compiler's debug information, a symbol, inferred from code, or nothing), why the function was discovered, what refers to it, and any value recovered by running the code that builds it"
+    },
+    {
+      "name": "layout",
+      "uri": "borer://layout/{spec}",
+      "description": "Propose a structure from what a function does through one pointer: spec is <address>[,<register>] (a register, or aN for the argument the decompiler names aN; default the first argument). Each row is a field with the width of the access and what it is passed to. Add ,apply=<Name> at a function's entry to define the fields as struct Name and type that parameter with it, so decompile names them (a dry run; add ,dry_run=false to apply)"
+    },
+    {
+      "name": "taint",
+      "uri": "borer://taint/{spec}",
+      "description": "Follow a value forward through its function: spec is <address>[,<register>] (a register, or aN for the argument the decompiler names aN; default rax, where a call leaves its result). Reports the instructions that carry it, the calls it is passed to and as which argument, the memory it is stored into, and where it still is at the end"
+    },
+    {
+      "name": "patch",
+      "uri": "borer://patch/{spec}",
+      "description": "Plan a dry-run patch; borer never writes the file. Replace the whole instructions at an address with new machine code: spec is <at>/<hexbytes>[,detour][,cave=<addr>], at an address or name, hexbytes the replacement as pairs of hex digits (x86/x64 machine code written as if it sits at <at>; borer re-encodes it at its destination through iced, fixing relative branches and RIP-relative operands). Returns the new code and its position-dependent references, the whole original instructions it overwrites with the nop padding named, whether it fits in place or needs a code cave and the usable padding runs (00, cc or 90) in executable sections with their sizes, an emulator check of the planned bytes, and a borer-patch-v1 file (one line per region: file-offset, old-bytes, new-bytes, all hex and equal length, old verified before new is written) a separate tool applies. detour forces a jmp-to-cave trampoline even when the bytes would fit in place; cave=<addr> places the detour at that cave instead of searching"
+    },
+    {
+      "name": "emulate",
+      "uri": "borer://emulate/{address}",
+      "description": "Run code and read the result. The address carries an experiment: comma-separated reg=val, aN=val (the argument the decompiler names aN; a1 is the first), w<addr>=<hexbytes> (set data or patch code), stop=<addr>, steps=<n> (at most 20000000), trace=<n> (what each of the last n instructions changed; a small steps= watches the start instead), origin=<v> (the instruction that first put the value v in a register or in memory), profile=<n> (the n most-run addresses and most-read pages, where the steps went; at most 64), dump=<addr>:<len> (at most 4096 bytes, ?? where nothing is mapped). Reports final registers, the imported APIs and syscalls it serviced as api(args) -> ret with each argument decoded (a string as text, a flag or handle named, an unknown pointer as ptr 0x...), decoded text and each dump."
+    },
+    {
+      "name": "devirt",
+      "uri": "borer://devirt/{address}",
+      "description": "Run a virtualized function and recover the program it executes: handlers summarized once, the trace cleaned of dead stores (writes nothing that runs after them reads) and cut into straight-line runs at every virtual branch, one line per step. The address carries comma-separated settings: budget=<n> raises the step cap (2000000 by default, at most 100000000) for a protector whose dispatch starts after a long bootstrap; strict faults on the first read of an import or of memory the loader would fill, where by default it reads zero and goes on; reg=<value> presets a register, such as the VM's context pointer the entry does not build"
+    },
+    {
+      "name": "unpack",
+      "uri": "borer://unpack/{address}",
+      "description": "Run a packer's bootstrap and report the code it decrypts into memory, with the original entry point. Append ,budget=N to raise the step cap toward a fuller unpack"
+    },
+    {
+      "name": "calls",
+      "uri": "borer://calls/{callee}",
+      "description": "Every call site of a function or import (direct, through its slot or a thunk) with the arguments the decompiler resolves at each: a constant in hex, a string quoted, a global by name, else the expression, ? where the lifter saw none (an import is padded to its declared parameters). <callee>[,aN=<value>]...: aN=0x40 keeps the calls whose argument aN is that number, aN=text the ones whose argument or string contains it, aN=? the unseen ones; aN!=, aN> and aN< too; offset=<n> for the next page (200 rows a page, 500 callers decompiled at most)"
+    },
+    {
+      "name": "injection",
+      "uri": "borer://injection/{filter}",
+      "description": "The strings addressing an AI model whose mark or text contains the text, comma-separated; offset=<n> for the next page"
+    },
+    {
+      "name": "iocs",
+      "uri": "borer://iocs/{filter}",
+      "description": "Indicators of one type (url, domain, ip, ipv4, ipv6, email, registry, path, pipe, mutex, object, useragent) or whose value contains the text, comma-separated; offset=<n> for the next page"
+    },
+    {
+      "name": "hidden",
+      "uri": "borer://hidden/{filter}",
+      "description": "Run-time generated strings whose text or generator matches {filter}"
+    },
+    {
+      "name": "decoded",
+      "uri": "borer://decoded/{filter}",
+      "description": "Decoder-recovered strings whose text contains {filter}; offset=<n> for the next page"
+    },
+    {
+      "name": "oracle",
+      "uri": "borer://oracle/{address}",
+      "description": "Run the function at {address} over a probe string in every argument shape and report what it does with it"
+    },
+    {
+      "name": "run",
+      "uri": "borer://run/{spec}",
+      "description": "Call a function on inputs typed by its recovered signature and check its decompiled text on them: <function>[,steps=N]/<input>[;<input>...], each input its arguments in order: 5, -1, \"text\", hex:0102 or out:16 (a zeroed buffer). A row per input: the return value, the stop, the steps, the bytes each buffer holds after, and whether the text run as C agrees, differs (at a line) or is unchecked (at most 64 inputs, 1000000 steps each by default, 100000000 in all); then the imported APIs and syscalls the runs serviced as api(args) -> ret with each argument decoded"
+    },
+    {
+      "name": "diverge",
+      "uri": "borer://diverge/{spec}",
+      "description": "Call a function on two inputs and report where the runs part ways: the first step that differs (the comparison that split them), the calls each side then makes, and the writes and serviced calls that differ: <function>[,steps=N]/<input>;<input>"
+    },
+    {
+      "name": "vectors",
+      "uri": "borer://vectors/{spec}",
+      "description": "Test vectors for reimplementing a function: <function>[,count=N][,steps=N]. Inputs from the constants it compares and generated from its recovered signature (16 by default, at most 64), each run in the emulator: a row per input with what it returned and left in its buffers, then a C harness asserting the vectors that returned"
+    },
+    {
+      "name": "blame",
+      "uri": "borer://blame/{spec}",
+      "description": "Which text cleanup pass breaks a function: <function>[,count=N][,steps=N]. Its text is run as ISO C beside the binary on inputs drawn from its signature (64 by default, at most 64; 20000 steps each by default) and the passes are bisected, running the inputs up to 9 times, together within the 100000000 steps one request runs: `pass` names the first one whose text differs, with the input and line it differs on, whether leaving it out alone repairs the function and the lines it changed (at most 60); `agrees` when no input differs; `before-passes` when the text differs with every pass left out. x86 and x64 only; refused, with the reason, when the text does not read or its signature types no inputs"
+    },
+    {
+      "name": "certify",
+      "uri": "borer://certify/{spec}",
+      "description": "How far a function's decompilation was checked against the binary: <function>[,count=N][,steps=N]. `lift` is the decompile tool's checked line (blocks proved over every state, tested on a few, unknown, and any the machine contradicts); `text` runs the final pseudo-C as ISO C beside the binary on inputs drawn from its signature (64 by default, at most 64; 20000 steps each) and counts the inputs that agree, the ones left unchecked (with the commonest reasons) and the ones that differ (the first shown). `grade` is differs when either check is contradicted, agrees when at least one input was checked and nothing was contradicted, else unchecked. The text check runs x86 and x64 only, and says why when it does not run. A spec of `*[filter][,offset=N][,limit=N][,count=N][,steps=N]` grades a page of functions instead (those whose name holds the filter, in address order, 32 by default and at most 64, 16 inputs each by default): a row per function with its grade, the counts and a note (the first difference, else the commonest unchecked reason), the totals in the header and `showing N of M`"
+    },
+    {
+      "name": "diff",
+      "uri": "borer://diff/{path}",
+      "description": "Compare the loaded binary against another version at {path} and report which functions changed, were added or removed"
+    },
+    {
+      "name": "difffn",
+      "uri": "borer://difffn/{function}/{path}",
+      "description": "Show how one function changed between the loaded binary and another version at {path}, as a diff of the decompilations"
+    },
+    {
+      "name": "carry",
+      "uri": "borer://carry/{path}",
+      "description": "Carry this project's names to another build of the same program: each name with its new address and how the function was paired, by identical body or by shape. An update moves every address, and the fingerprints do not move"
+    },
+    {
+      "name": "migrate",
+      "uri": "borer://migrate/{function}/{path}",
+      "description": "Migrate the field offsets a function reads from the loaded build to the version at {path}: which offsets are unchanged, removed, added, or moved"
+    },
+    {
+      "name": "vm",
+      "uri": "borer://vm/{address}",
+      "description": "The handlers of one dispatch loop, each with what it does"
+    },
+    {
+      "name": "asserts",
+      "uri": "borer://asserts/{filter}",
+      "description": "Asserted fields whose name or class contains the filter"
+    },
+    {
+      "name": "sources",
+      "uri": "borer://sources/{filter}",
+      "description": "Source files whose path contains the filter, with their function counts"
+    },
+    {
+      "name": "classes",
+      "uri": "borer://classes/{filter}",
+      "description": "Registered classes whose name or code contains the filter"
+    },
+    {
+      "name": "messages",
+      "uri": "borer://messages/{filter}",
+      "description": "Classes with a registered wire id whose name contains the filter, each with its named fields and the handlers testing for the id (200 a page)"
+    },
+    {
+      "name": "map",
+      "uri": "borer://map/{namespace}",
+      "description": "One namespace's classes, each with its role, parent, methods and instance (5000 rows at most)"
+    },
+    {
+      "name": "ports",
+      "uri": "borer://ports/{filter}",
+      "description": "The messages ports accept and their handlers, for the components or messages whose name contains the filter (5000 rows at most)"
+    },
+    {
+      "name": "attrs",
+      "uri": "borer://attrs/{filter}",
+      "description": "Registered attributes whose name or code contains the filter (200 a page); one exact match lists every function reading or writing it with the definition global"
+    },
+    {
+      "name": "exportpack",
+      "uri": "borer://exportpack/{spec}",
+      "description": "The session's names as a pack that names the same functions in another build by their first bytes: <name>, or <name>,all to add the names borer recovered"
+    },
+    {
+      "name": "scenario",
+      "uri": "borer://scenario/{spec}",
+      "description": "A function decompiled under assumptions, <function>/<a2=5,a3=0>: branches and switches on them fold, only the code that can run is written, and the first line counts the blocks cut"
+    },
+    {
+      "name": "scenarios",
+      "uri": "borer://scenarios/{spec}",
+      "description": "A dispatcher exploded, <function>/<a2=0..32> or <function>/<a2=1|5>: a scenario per value, the values that behave alike grouped, each row with its blocks kept, calls and returns"
+    },
+    {
+      "name": "script",
+      "uri": "borer://script/{path}",
+      "description": "Runs a Rhai script file against the loaded program in borer's sandbox: what it printed, and the names and comments it proposes (set_name applies one)"
+    },
+    {
+      "name": "clr",
+      "uri": "borer://clr/{filter}",
+      "description": "A .NET assembly's metadata rows of one kind (type, method, pinvoke, memberref, asmref, moduleref, string) or whose name or detail contains the text, comma-separated; offset=<n> for the next page. methods,<tag or text> lists IL methods calling such APIs or loading such strings; markers lists obfuscator markers"
+    },
+    {
+      "name": "singletons",
+      "uri": "borer://singletons/{filter}",
+      "description": "Singletons whose class name contains the filter"
+    },
+    {
+      "name": "function",
+      "uri": "borer://function/{address}",
+      "description": "function_summary at an address or name"
+    },
+    {
+      "name": "decompile",
+      "uri": "borer://decompile/{address}",
+      "description": "Pseudo-C of the function at an address or name"
+    },
+    {
+      "name": "disasm",
+      "uri": "borer://disasm/{address}",
+      "description": "Disassembly of the function at an address or name"
+    },
+    {
+      "name": "fields",
+      "uri": "borer://fields/{address}",
+      "description": "Field offsets the function at an address or name dereferences, by (base, offset)"
+    },
+    {
+      "name": "fieldrefs",
+      "uri": "borer://fieldrefs/{offset}",
+      "description": "Every instruction program-wide that reads, writes or takes the address of [reg+offset], with its function; `offset[,name-filter]`, 500 rows at most"
+    },
+    {
+      "name": "vslot",
+      "uri": "borer://vslot/{slot}",
+      "description": "Every recovered class whose virtual at a zero-based vtable slot returns a constant (a wire id, a type tag), by value; `slot[,class-filter]`"
+    },
+    {
+      "name": "schema",
+      "uri": "borer://schema/{function}",
+      "description": "The record a deserializer reads off its stream (fields, widths, nesting, repeats), for a function by address or name, or the reading virtual of a class"
+    },
+    {
+      "name": "schemas",
+      "uri": "borer://schemas/{slot}",
+      "description": "Every class with a constant at a zero-based vtable slot and the record its reading virtual decodes, one line each: a protocol as a table; `slot[,class-filter]`"
+    },
+    {
+      "name": "encode",
+      "uri": "borer://encode/{function}",
+      "description": "What a serializer writes onto its stream (fields in wire order, widths, the object field each came from, helpers followed into the members they write), for a function by address or name, or the writing virtual of a class"
+    },
+    {
+      "name": "hooks",
+      "uri": "borer://hooks/{slot}",
+      "description": "Every class with a constant at a zero-based vtable slot with the addresses a binding hooks: its encoder, its decoder, its handler and each call site the client sends it from; `slot[,class-filter]`"
+    },
+    {
+      "name": "protocol",
+      "uri": "borer://protocol/{slot}",
+      "description": "Every class with a constant at a zero-based vtable slot on one row with who constructs it, the handler receiving it, what it writes onto the wire and what it reads back: the whole protocol as one table; `slot[,class-filter]`"
+    },
+    {
+      "name": "dispatchers",
+      "uri": "borer://dispatchers/{filter}",
+      "description": "Functions switching on an opcode read off a stream whose name contains the filter, as borer://dispatchers lists them (2000 rows at most)"
+    },
+    {
+      "name": "opcodes",
+      "uri": "borer://opcodes/{function}",
+      "description": "One dispatcher's opcode table: per opcode the handler the case hands the stream to (or inline) and the record it reads (kind@offset, as borer://schema), with the instruction that read the opcode, how the case is picked and what is unsure; `function[,filter]`, the filter naming an opcode or a handler (2000 rows at most)"
+    },
+    {
+      "name": "opsends",
+      "uri": "borer://opsends/{filter}",
+      "description": "Functions writing a constant opcode first, as borer://opsends lists them, whose opcode, name or writer contains the filter (2000 rows at most)"
+    },
+    {
+      "name": "senders",
+      "uri": "borer://senders/{slot}",
+      "description": "Every class with a constant at a zero-based vtable slot and the functions calling its factory or constructors: who sends each command, as a table; `slot[,class-filter]`"
+    },
+    {
+      "name": "encodes",
+      "uri": "borer://encodes/{slot}",
+      "description": "Every class with a constant at a zero-based vtable slot and what its writing virtual puts on the wire, one line each: the outbound protocol as a table; `slot[,class-filter]`"
+    },
+    {
+      "name": "shape",
+      "uri": "borer://shape/{function}",
+      "description": "Every function running the same code as the one at an address or name over other operands, with the strings and data addresses that differ: a registration family as a table"
+    },
+    {
+      "name": "anchors",
+      "uri": "borer://anchors/{path}",
+      "description": "Every pinned fact in a manifest file (`field <class> <name> <offset>`, `vconst <slot> <class> <value>`, `function <name> <rva>`, `encode <class> <layout>`, `decode <class> <layout>` lines) derived again from the loaded binary and reported held, moved, changed or gone"
+    },
+    {
+      "name": "changes",
+      "uri": "borer://changes/{path}",
+      "description": "What changed since a snapshot file of an earlier build (written by the CLI's `borer snapshot <binary> <file>`): commands, packet layouts, attributes, message routes and ids added, removed or changed, by stable name"
+    },
+    {
+      "name": "about",
+      "uri": "borer://about/{name}",
+      "description": "Everything known about one name, from every table at once: the attribute (with each user reading or writing it), the class (role, parent, instance, virtuals, the messages it accepts or the components handling it, the wire for a command), and the function summary; start here with any name"
+    },
+    {
+      "name": "grep",
+      "uri": "borer://grep/{text}",
+      "description": "Pseudo-C lines program-wide containing the text (percent-encoded), or matching it when written re:<expression>, with their function, its signature and the if/else/loop/switch/case lines enclosing them (numbered ^N); decompiles everything once into the index on first use; 200 matching lines at most"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+:root {
+  --grain: 256px;
+}
+body {
+  width: 1920px;
+  height: 1080px;
+  position: relative;
+}
+.say {
+  position: absolute;
+  left: 120px;
+  top: 96px;
+  font:
+    500 34px / 1.25 "IBM Plex Sans",
+    sans-serif;
+  letter-spacing: -0.01em;
+}
+.say small {
+  display: block;
+  margin-top: 10px;
+  font:
+    400 22px / 1.4 "IBM Plex Sans",
+    sans-serif;
+  color: var(--brand-soft);
+  letter-spacing: 0;
+}
+.where {
+  position: absolute;
+  left: 120px;
+  bottom: 96px;
+  font:
+    400 22px "IBM Plex Mono",
+    monospace;
+  color: var(--brand-mute);
+}
+#fade {
+  position: absolute;
+  inset: 0;
+  background: var(--brand-bg);
+  pointer-events: none;
+}
